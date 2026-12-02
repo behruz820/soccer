@@ -1079,10 +1079,7 @@ function drawNinja(player, charObj) {
         ctx.fill();
     } else if (charObj.hairStyle === 'duckbutt') {
         ctx.beginPath();
-        ctx.moveTo(-17, -42); ctx.lineTo(-10, -50); ctx.lineTo(0, -43);
-        ctx.lineTo(10, -50); ctx.lineTo(17, -42); ctx.lineTo(21, -30);
-        ctx.lineTo(15, -32); ctx.lineTo(-15, -32); ctx.lineTo(-21, -30);
-        ctx.closePath();
+        cCtxMoveDuck();
         ctx.fill();
     } else if (charObj.hairStyle === 'side') {
         ctx.beginPath();
@@ -1108,7 +1105,13 @@ function drawNinja(player, charObj) {
         ctx.fill();
     }
 
-    // Goggles / Ko'z / Belgilar
+    function cCtxMoveDuck() {
+        ctx.moveTo(-17, -42); ctx.lineTo(-10, -50); ctx.lineTo(0, -43);
+        ctx.lineTo(10, -50); ctx.lineTo(17, -42); ctx.lineTo(21, -30);
+        ctx.lineTo(15, -32); ctx.lineTo(-15, -32); ctx.lineTo(-21, -30);
+        ctx.closePath();
+    }
+
     if (charObj.goggles) {
         ctx.fillStyle = '#f97316';
         ctx.fillRect(-15, -40, 30, 7);
@@ -1148,6 +1151,9 @@ function drawNinja(player, charObj) {
     if (charObj.marks) {
         ctx.fillStyle = '#9a3412';
         ctx.fillRect(-14, -18, 4, 1.5); ctx.fillRect(-14, -15, 4, 1.5);
+        cCtxMarksRight();
+    }
+    function cCtxMarksRight() {
         ctx.fillRect(10, -18, 4, 1.5); ctx.fillRect(10, -15, 4, 1.5);
     }
     if (charObj.mask) {
@@ -1161,7 +1167,6 @@ function drawNinja(player, charObj) {
         ctx.fillRect(7, -13, 2, 2);
     }
 
-    // Oyoqlar va zarba
     const kickOffset = player.kickAnim > 0 ? 18 : 0;
     ctx.fillStyle = charObj.trim;
     ctx.fillRect(-11, 25, 9, 20);
