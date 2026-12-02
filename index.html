@@ -1048,7 +1048,6 @@ function drawNinja(player, charObj) {
     ctx.translate(cx, cy);
     ctx.scale(player.dir, 1);
 
-    // Tanasi va kamar
     ctx.fillStyle = charObj.suit;
     ctx.fillRect(-15, -4, 30, 29);
     ctx.strokeStyle = '#090d16';
@@ -1058,18 +1057,15 @@ function drawNinja(player, charObj) {
     ctx.fillStyle = charObj.trim;
     ctx.fillRect(-15, 19, 30, 5);
 
-    // Bosh
     ctx.fillStyle = charObj.skin;
     ctx.fillRect(-15, -37, 30, 30);
     ctx.strokeRect(-15, -37, 30, 30);
 
-    // Bandana
     ctx.fillStyle = '#1e293b';
     ctx.fillRect(-15, -33, 30, 7);
     ctx.fillStyle = '#cbd5e1';
     ctx.fillRect(-8, -32, 16, 5);
 
-    // Soch shakllari
     ctx.fillStyle = charObj.hair;
     ctx.fillRect(-17, -43, 34, 8);
     if (charObj.hairStyle === 'spiky') {
@@ -1079,7 +1075,10 @@ function drawNinja(player, charObj) {
         ctx.fill();
     } else if (charObj.hairStyle === 'duckbutt') {
         ctx.beginPath();
-        cCtxMoveDuck();
+        ctx.moveTo(-17, -42); ctx.lineTo(-10, -50); ctx.lineTo(0, -43);
+        ctx.lineTo(10, -50); ctx.lineTo(17, -42); ctx.lineTo(21, -30);
+        ctx.lineTo(15, -32); ctx.lineTo(-15, -32); ctx.lineTo(-21, -30);
+        ctx.closePath();
         ctx.fill();
     } else if (charObj.hairStyle === 'side') {
         ctx.beginPath();
@@ -1103,13 +1102,6 @@ function drawNinja(player, charObj) {
         ctx.beginPath();
         ctx.arc(0, -37, 18, Math.PI, 0);
         ctx.fill();
-    }
-
-    function cCtxMoveDuck() {
-        ctx.moveTo(-17, -42); ctx.lineTo(-10, -50); ctx.lineTo(0, -43);
-        ctx.lineTo(10, -50); ctx.lineTo(17, -42); ctx.lineTo(21, -30);
-        ctx.lineTo(15, -32); ctx.lineTo(-15, -32); ctx.lineTo(-21, -30);
-        ctx.closePath();
     }
 
     if (charObj.goggles) {
@@ -1151,9 +1143,6 @@ function drawNinja(player, charObj) {
     if (charObj.marks) {
         ctx.fillStyle = '#9a3412';
         ctx.fillRect(-14, -18, 4, 1.5); ctx.fillRect(-14, -15, 4, 1.5);
-        cCtxMarksRight();
-    }
-    function cCtxMarksRight() {
         ctx.fillRect(10, -18, 4, 1.5); ctx.fillRect(10, -15, 4, 1.5);
     }
     if (charObj.mask) {
