@@ -1121,6 +1121,10 @@ function drawNinja(player, charObj) {
         ctx.fillRect(-8, -22, 2, 2);
         ctx.fillRect(6, -22, 2, 2);
     } else if (charObj.eyes === '#c084fc') {
+        cCtxEyesOutline();
+    }
+
+    function cCtxEyesOutline() {
         ctx.strokeStyle = '#090d16';
         ctx.lineWidth = 1;
         ctx.strokeRect(-9.5, -22.5, 5, 3.5);
