@@ -1,4 +1,6 @@
 HTML
+
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -78,6 +80,24 @@ canvas {
     background: #334155;
     border-color: #facc15;
     color: #facc15;
+}
+.splash-beco {
+    font-size: clamp(3.6rem, 11vw, 6.2rem);
+    font-weight: 900;
+    letter-spacing: 6px;
+    line-height: 0.95;
+    background: linear-gradient(135deg, #facc15, #38bdf8, #f43f5e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+}
+.splash-soccer {
+    margin-top: 6px;
+    font-size: clamp(1.3rem, 3.8vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: 8px;
+    text-transform: lowercase;
+    color: #e2e8f0;
 }
 .logo-title {
     font-size: clamp(1.6rem, 3.8vw, 3rem);
@@ -277,9 +297,8 @@ canvas {
 <div id="game-container">
     <!-- 2 soniyalik Splash Screen -->
     <div id="splash-screen" class="screen" onclick="skipSplash()" style="cursor: pointer;">
-        <div class="logo-title">NINJA SOCCER 2026</div>
-        <div class="subtitle">HEAD SOCCER SHINOBI EDITION</div>
-        <div style="font-size: 0.75rem; color: #64748b; margin-top: 10px;">Yuklanmoqda... (O'tkazish uchun bosing)</div>
+        <div class="splash-beco">Beco</div>
+        <div class="splash-soccer">soccer</div>
     </div>
 
     <!-- Main Menu -->
@@ -961,45 +980,39 @@ function update() {
     collidePlayerBall(p1);
     collidePlayerBall(p2);
 
-    particles.forEach(pt => {
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
         pt.x += pt.vx;
         pt.y += pt.vy;
+        pt.vy += 0.12;
         pt.life--;
-    });
-    particles = particles.filter(pt => pt.life > 0);
+        if (pt.life <= 0) particles.splice(i, 1);
+    }
 }
 
 function updateSmartBot() {
-    const speed = gameMode === 'tournament' ? (4.4 + tourneyRound * 0.45) : 4.7;
     const botCenter = p2.x + p2.w / 2;
+    const targetX = ball.x > 460 ? ball.x + 14 : 730;
 
-    let desiredX = 680;
-    if (ball.x > 330) {
-        desiredX = Math.min(815, ball.x + 28);
-    } else {
-        desiredX = 690;
-    }
-
-    const diffX = desiredX - botCenter;
-    if (Math.abs(diffX) > 14) {
-        p2.vx = diffX > 0 ? speed : -speed;
-        p2.dir = diffX > 0 ? 1 : -1;
+    if (targetX < botCenter - 10) {
+        p2.vx = -5.5;
+        p2.dir = -1;
+    } else if (targetX > botCenter + 10) {
+        p2.vx = 5.5;
+        p2.dir = 1;
     } else {
         p2.vx = 0;
-        p2.dir = -1;
+        p2.dir = ball.x < botCenter ? -1 : 1;
     }
 
-    const distToBallX = Math.abs(ball.x - botCenter);
-    if (p2.grounded && distToBallX < 65 && ball.y < p2.y + 10 && ball.y > p2.y - 120) {
+    if (ball.y < p2.y - 12 && Math.abs(ball.x - botCenter) < 130 && p2.grounded) {
         p2.vy = -13.2;
         p2.grounded = false;
     }
 
-    const footX = p2.x - 6;
-    const footY = p2.y + p2.h - 14;
-    const distFoot = Math.hypot(ball.x - footX, ball.y - footY);
-    if (distFoot < 58 && ball.x <= botCenter + 10 && p2.kickAnim === 0) {
-        if (p2.chakra >= 100) {
+    const dist = Math.hypot(ball.x - (p2.x - 8), ball.y - (p2.y + p2.h - 14));
+    if (dist < 62 && p2.kickAnim === 0) {
+        if (p2.chakra >= 100 && Math.random() < 0.25) {
             triggerSuper(p2, p2Char, -1);
         } else {
             kickBall(p2, -1);
@@ -1007,201 +1020,107 @@ function updateSmartBot() {
     }
 }
 
-function drawField() {
-    ctx.fillStyle = '#0b1324';
+function drawPitch() {
+    ctx.fillStyle = '#064e3b';
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(0, groundY, canvas.width, 5);
 
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(55, groundY);
-    ctx.lineTo(845, groundY);
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
     ctx.lineWidth = 2;
-    ctx.setLineDash([8, 8]);
     ctx.beginPath();
-    ctx.moveTo(450, 70);
+    ctx.moveTo(450, 100);
     ctx.lineTo(450, groundY);
     ctx.stroke();
-    ctx.setLineDash([]);
 
     ctx.beginPath();
-    ctx.arc(450, groundY - 70, 55, 0, Math.PI * 2);
+    ctx.arc(450, groundY, 65, Math.PI, 0);
     ctx.stroke();
 
     ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 4;
     ctx.strokeRect(10, goalTop, 45, groundY - goalTop);
 
     ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = 4;
     ctx.strokeRect(845, goalTop, 45, groundY - goalTop);
 }
 
-function drawNinja(player, charObj) {
+function drawPlayer(p, charObj) {
     ctx.save();
-    const cx = player.x + player.w / 2;
-    const cy = player.y + player.h / 2;
-    ctx.translate(cx, cy);
-    ctx.scale(player.dir, 1);
+    const cx = p.x + p.w / 2;
 
-    ctx.fillStyle = charObj.suit;
-    ctx.fillRect(-15, -4, 30, 29);
-    ctx.strokeStyle = '#090d16';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(-15, -4, 30, 29);
-
-    ctx.fillStyle = charObj.trim;
-    ctx.fillRect(-15, 19, 30, 5);
-
-    ctx.fillStyle = charObj.skin;
-    ctx.fillRect(-15, -37, 30, 30);
-    ctx.strokeRect(-15, -37, 30, 30);
-
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(-15, -33, 30, 7);
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillRect(-8, -32, 16, 5);
-
-    ctx.fillStyle = charObj.hair;
-    ctx.fillRect(-17, -43, 34, 8);
-    if (charObj.hairStyle === 'spiky') {
+    if (p.superActive > 0) {
+        ctx.strokeStyle = charObj.suit === '#090d16' ? '#ef4444' : charObj.suit;
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        cCtxMoveSpike();
-        ctx.fill();
-    } else if (charObj.hairStyle === 'duckbutt') {
-        ctx.beginPath();
-        ctx.moveTo(-17, -42); ctx.lineTo(-10, -50); ctx.lineTo(0, -43);
-        ctx.lineTo(10, -50); ctx.lineTo(17, -42); ctx.lineTo(21, -30);
-        ctx.lineTo(15, -32); ctx.lineTo(-15, -32); ctx.lineTo(-21, -30);
-        ctx.closePath();
-        ctx.fill();
-    } else if (charObj.hairStyle === 'side') {
-        ctx.beginPath();
-        ctx.moveTo(-17, -42); ctx.lineTo(-8, -52); ctx.lineTo(6, -44);
-        ctx.lineTo(18, -46); ctx.lineTo(15, -33); ctx.lineTo(6, -39);
-        ctx.closePath();
-        ctx.fill();
-    } else if (charObj.hairStyle === 'long') {
-        ctx.fillRect(-20, -39, 6, 36);
-        ctx.fillRect(14, -39, 6, 36);
-        ctx.beginPath();
-        ctx.moveTo(-16, -43); ctx.lineTo(-4, -51); ctx.lineTo(8, -51); ctx.lineTo(17, -43);
-        ctx.fill();
-    } else if (charObj.hairStyle === 'ponytail') {
-        ctx.fillRect(-19, -37, 5, 32);
-        ctx.fillRect(14, -37, 5, 32);
-        ctx.beginPath();
-        ctx.arc(-21, -35, 6, 0, Math.PI * 2);
-        ctx.fill();
-    } else if (charObj.hairStyle === 'bowl') {
-        ctx.beginPath();
-        ctx.arc(0, -37, 18, Math.PI, 0);
-        ctx.fill();
-    }
-
-    function cCtxMoveSpike() {
-        ctx.moveTo(-15, -43); ctx.lineTo(-9, -54); ctx.lineTo(-1, -43);
-        ctx.lineTo(6, -55); ctx.lineTo(13, -43); ctx.lineTo(18, -48); ctx.lineTo(17, -41);
-    }
-
-    if (charObj.goggles) {
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(-15, -40, 30, 7);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(-11, -39, 8, 5);
-        ctx.fillRect(3, -39, 8, 5);
-    }
-
-    ctx.fillStyle = charObj.eyes;
-    ctx.fillRect(-10, -23, 6, 4);
-    ctx.fillRect(4, -23, 6, 4);
-
-    if (charObj.eyes === '#ef4444') {
-        ctx.fillStyle = '#090d16';
-        ctx.fillRect(-8, -22, 2, 2);
-        ctx.fillRect(6, -22, 2, 2);
-    } else if (charObj.eyes === '#c084fc') {
-        ctx.strokeStyle = '#090d16';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(-9.5, -22.5, 5, 3.5);
-        ctx.strokeRect(4.5, -22.5, 5, 3.5);
-    }
-
-    if (charObj.brows) {
-        ctx.fillStyle = '#090d16';
-        ctx.fillRect(-12, -27, 9, 3);
-        ctx.fillRect(3, -27, 9, 3);
-    }
-    if (charObj.lines) {
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(-11, -18); ctx.lineTo(-12, -14);
-        ctx.moveTo(11, -18); ctx.lineTo(12, -14);
+        ctx.arc(cx, p.y + p.h / 2, 48, 0, Math.PI * 2);
         ctx.stroke();
     }
-    if (charObj.marks) {
-        ctx.fillStyle = '#9a3412';
-        ctx.fillRect(-14, -18, 4, 1.5); ctx.fillRect(-14, -15, 4, 1.5);
-        ctx.fillRect(10, -18, 4, 1.5); ctx.fillRect(10, -15, 4, 1.5);
-    }
-    if (charObj.mask) {
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(-15, -18, 30, 11);
-    }
-    if (charObj.piercings) {
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(-1, -17, 2, 2);
-        ctx.fillRect(-9, -13, 2, 2);
-        ctx.fillRect(7, -13, 2, 2);
-    }
 
-    const kickOffset = player.kickAnim > 0 ? 18 : 0;
-    ctx.fillStyle = charObj.trim;
-    ctx.fillRect(-11, 25, 9, 20);
-    ctx.fillRect(2 + kickOffset * 0.5, 25 - kickOffset * 0.3, 10 + kickOffset * 0.5, 18);
+    ctx.fillStyle = charObj.suit;
+    ctx.fillRect(p.x + 12, p.y + 38, p.w - 24, 32);
+
+    ctx.strokeStyle = charObj.trim;
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    const kickX = p.kickAnim > 0 ? p.dir * 22 : p.vx * 1.4;
+    const kickY = p.kickAnim > 0 ? groundY - 12 : groundY - 4;
+    ctx.beginPath();
+    ctx.moveTo(cx - 6, groundY - 22);
+    ctx.lineTo(cx - 6 - p.vx * 0.8, groundY - 4);
+    ctx.moveTo(cx + 6, groundY - 22);
+    ctx.lineTo(cx + 6 + kickX, kickY);
+    ctx.stroke();
+
+    ctx.fillStyle = charObj.skin;
+    ctx.fillRect(p.x + 11, p.y + 4, p.w - 22, 28);
+
+    ctx.fillStyle = charObj.hair;
+    ctx.fillRect(p.x + 9, p.y, p.w - 18, 9);
+
+    ctx.fillStyle = charObj.eyes;
+    const eyeX = p.dir === 1 ? p.x + 28 : p.x + 17;
+    ctx.fillRect(eyeX, p.y + 15, 7, 4);
 
     ctx.restore();
 }
 
 function drawBall() {
     ctx.save();
-    ctx.translate(ball.x, ball.y);
-
     if (ball.superGlow) {
         ctx.shadowColor = ball.superGlow;
         ctx.shadowBlur = 22;
     }
-
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(0, 0, ball.r, 0, Math.PI * 2);
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#0f172a';
     ctx.beginPath();
-    ctx.arc(0, 0, ball.r * 0.38, 0, Math.PI * 2);
+    ctx.arc(ball.x, ball.y, 5, 0, Math.PI * 2);
     ctx.fill();
-
     ctx.restore();
 }
 
 function drawParticles() {
     particles.forEach(pt => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life / 35);
         ctx.fillStyle = pt.color;
-        ctx.globalAlpha = Math.max(0, pt.life / 40);
-        ctx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
     });
-    ctx.globalAlpha = 1;
 }
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawField();
-    drawNinja(p1, p1Char);
-    drawNinja(p2, p2Char);
+    drawPitch();
+    drawPlayer(p1, p1Char);
+    drawPlayer(p2, p2Char);
     drawBall();
     drawParticles();
 }
