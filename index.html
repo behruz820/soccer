@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>beco soccer — 1000 Bosqichli 3D Karyera Futbol</title>
+    <title>Beco Soccer — 1000 Bosqichli 11v11 3D Karyera Futbol</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Asosiy tipografiya va teginish/tanlash cheklovlari */
+        /* Asosiy sozlamalar: tezkor, qotishsiz va teginishga mos interfeys */
         *, *::before, *::after {
             box-sizing: border-box;
             user-select: none;
@@ -29,7 +29,7 @@
             color: #f8fafc;
         }
 
-        /* 1. 2 soniyalik boshlang'ich "beco soccer" ekrani (qizil rang, bezak yozuv) */
+        /* 1. 2 soniyalik boshlang'ich "Beco soccer" ekrani (#d81b28 qizil qo'lyozma) */
         #splashScreen {
             position: fixed;
             inset: 0;
@@ -38,7 +38,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at center, #172554 0%, #020617 100%);
+            background: radial-gradient(circle at center, #14281d 0%, #030712 100%);
             opacity: 1;
             transition: opacity 0.25s ease;
             cursor: pointer;
@@ -54,21 +54,21 @@
         }
 
         .splash-beco {
-            font-size: clamp(3.6rem, 11vw, 6.2rem);
+            font-size: clamp(3.8rem, 11.5vw, 6.4rem);
             font-weight: 900;
-            letter-spacing: 6px;
+            letter-spacing: 5px;
             line-height: 0.95;
-            color: #ef4444;
-            text-shadow: 0 10px 30px rgba(239, 68, 68, 0.45);
+            color: #d81b28;
+            text-shadow: 0 10px 28px rgba(216, 27, 40, 0.45);
         }
 
         .splash-soccer {
             margin-top: 6px;
-            font-size: clamp(1.3rem, 3.8vw, 2.2rem);
+            font-size: clamp(1.4rem, 4vw, 2.3rem);
             font-weight: 800;
             letter-spacing: 8px;
-            color: #ef4444;
-            text-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+            color: #d81b28;
+            text-shadow: 0 6px 20px rgba(216, 27, 40, 0.35);
         }
 
         /* Asosiy 3D sahna konteyneri */
@@ -96,28 +96,27 @@
             touch-action: none;
         }
 
-        /* Yuqori HUD: Chapda klublar nomi, o'rtada hisob, o'ngda menyular */
+        /* Yuqori HUD (shaffof qorong'i fon, tezkor GPU render) */
         .top-hud {
             position: absolute;
             top: 10px;
             left: 10px;
             right: 10px;
             margin: 0 auto;
-            max-width: 1320px;
+            max-width: 1340px;
             display: grid;
-            grid-template-columns: minmax(160px, 1.35fr) minmax(135px, 1fr) auto;
+            grid-template-columns: minmax(170px, 1.4fr) minmax(135px, 1fr) auto;
             align-items: center;
             gap: 8px;
             padding: 8px 14px;
             border-radius: 18px;
-            background: rgba(5, 14, 10, 0.88);
-            backdrop-filter: blur(10px);
+            background: rgba(5, 14, 10, 0.92);
             border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
             z-index: 20;
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 880px) {
             .top-hud {
                 grid-template-columns: 1fr 1fr;
                 padding: 7px 10px;
@@ -141,20 +140,19 @@
             background: rgba(255, 255, 255, 0.09);
             color: #f8fafc;
             cursor: pointer;
-            transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease;
         }
 
         .hud-btn:hover:not(:disabled) {
             background: rgba(255, 255, 255, 0.18);
-            border-color: rgba(74, 222, 128, 0.6);
-            transform: translateY(-1px);
+            border-color: rgba(74, 222, 128, 0.65);
         }
 
         .hud-btn:active:not(:disabled) {
             transform: scale(0.96);
         }
 
-        /* Kamera burchak tugmalari (Gorizontal, Vertikal, Tepadan, Pastdan) */
+        /* Kamera burchak tugmalari */
         .cam-view-pill {
             display: inline-flex;
             align-items: center;
@@ -164,10 +162,10 @@
             font-size: 10px;
             font-weight: 800;
             border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(15, 23, 42, 0.86);
+            background: rgba(15, 23, 42, 0.9);
             color: #e2e8f0;
             cursor: pointer;
-            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+            transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
         }
 
         .cam-view-pill:hover {
@@ -177,7 +175,7 @@
 
         .cam-view-pill.active-view {
             border-color: #facc15;
-            background: rgba(250, 204, 21, 0.2);
+            background: rgba(250, 204, 21, 0.22);
             color: #fde047;
         }
 
@@ -187,7 +185,7 @@
             bottom: 12px;
             left: 12px;
             right: 12px;
-            max-width: 1320px;
+            max-width: 1340px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
@@ -214,14 +212,13 @@
             color: #ffffff;
             background: linear-gradient(135deg, #0284c7, #2563eb);
             border: 1px solid rgba(125, 211, 252, 0.65);
-            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.45);
             cursor: pointer;
-            transition: transform 0.12s ease, filter 0.14s ease;
+            transition: transform 0.1s ease, filter 0.12s ease;
         }
 
         .pass-action-btn:hover {
             filter: brightness(1.08);
-            transform: translateY(-1px);
         }
 
         .pass-action-btn:active {
@@ -240,14 +237,13 @@
             color: #052e16;
             background: linear-gradient(135deg, #4ade80, #16a34a);
             border: 1px solid rgba(187, 247, 208, 0.7);
-            box-shadow: 0 10px 24px rgba(34, 197, 94, 0.38);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
             cursor: pointer;
-            transition: transform 0.12s ease, filter 0.14s ease;
+            transition: transform 0.1s ease, filter 0.12s ease;
         }
 
         .play-stage-btn:hover:not(:disabled) {
             filter: brightness(1.07);
-            transform: translateY(-1px);
         }
 
         /* Modal oynalar */
@@ -258,8 +254,7 @@
             align-items: center;
             justify-content: center;
             padding: 12px;
-            background: rgba(2, 8, 5, 0.86);
-            backdrop-filter: blur(8px);
+            background: rgba(2, 8, 5, 0.88);
             z-index: 45;
             overflow-y: auto;
         }
@@ -275,13 +270,13 @@
             overflow-y: auto;
             border-radius: 24px;
             padding: 18px 20px;
-            background: linear-gradient(165deg, rgba(15, 38, 28, 0.98), rgba(6, 14, 10, 0.99));
+            background: linear-gradient(165deg, #0f261c, #060e0a);
             border: 1px solid rgba(74, 222, 128, 0.34);
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
             text-align: center;
         }
 
-        /* 4 ta boshlang'ich qahramon kartasi (to'liq odam tanasi bilan) */
+        /* 4 ta boshlang'ich qahramon kartasi */
         .char-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -305,11 +300,10 @@
             border: 2px solid rgba(255, 255, 255, 0.14);
             background: rgba(255, 255, 255, 0.05);
             cursor: pointer;
-            transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+            transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
         }
 
         .char-card:hover {
-            transform: translateY(-2px);
             border-color: rgba(74, 222, 128, 0.65);
         }
 
@@ -318,7 +312,7 @@
             background: rgba(250, 204, 21, 0.16);
         }
 
-        /* Profil menyusi: Chapda jonli to'liq odam tanasi, O'ngda to'rtburchak rasm-kartalar */
+        /* Profil menyusi */
         .profile-split-layout {
             display: grid;
             grid-template-columns: minmax(215px, 265px) 1fr;
@@ -336,7 +330,7 @@
         .profile-left-preview {
             border-radius: 20px;
             padding: 12px;
-            background: radial-gradient(circle at 50% 25%, rgba(22, 101, 52, 0.55), rgba(6, 16, 12, 0.95));
+            background: radial-gradient(circle at 50% 25%, rgba(22, 101, 52, 0.55), rgba(6, 16, 12, 0.96));
             border: 1px solid rgba(74, 222, 128, 0.3);
             display: flex;
             flex-direction: column;
@@ -369,12 +363,11 @@
             background: rgba(255, 255, 255, 0.06);
             color: #f8fafc;
             cursor: pointer;
-            transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+            transition: border-color 0.12s ease, background 0.12s ease;
         }
 
         .cat-square-btn:hover {
             border-color: rgba(74, 222, 128, 0.6);
-            transform: translateY(-1px);
         }
 
         .cat-square-btn.active {
@@ -407,16 +400,15 @@
             padding: 8px 6px;
             border-radius: 14px;
             border: 2px solid rgba(255, 255, 255, 0.14);
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(15, 23, 42, 0.78);
             color: #f8fafc;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+            transition: border-color 0.12s ease, background 0.12s ease;
         }
 
         .item-square-card:hover:not(:disabled) {
             border-color: #4ade80;
-            transform: translateY(-1px);
         }
 
         .item-square-card.equipped {
@@ -425,7 +417,7 @@
         }
 
         .item-square-card.locked {
-            opacity: 0.58;
+            opacity: 0.56;
             cursor: not-allowed;
         }
 
@@ -455,7 +447,7 @@
 
         .bottom-up-stages {
             display: flex;
-            flex-direction: column-reverse; /* 1-bosqich eng pastda, 13-bosqich eng tepada */
+            flex-direction: column-reverse;
             gap: 6px;
             max-height: 365px;
             overflow-y: auto;
@@ -494,11 +486,10 @@
             color: #f8fafc;
             cursor: pointer;
             text-align: left;
-            transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+            transition: border-color 0.12s ease, background 0.12s ease;
         }
 
         .club-choice-card:hover {
-            transform: translateY(-2px);
             border-color: #4ade80;
         }
 
@@ -517,13 +508,13 @@
             font-size: 13px;
             font-weight: 900;
             color: #ffffff;
-            background: rgba(15, 23, 42, 0.94);
+            background: rgba(15, 23, 42, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
             opacity: 0;
             pointer-events: none;
             z-index: 32;
-            transition: opacity 0.2s ease, transform 0.2s ease;
+            transition: opacity 0.18s ease, transform 0.18s ease;
             white-space: nowrap;
         }
 
@@ -534,8 +525,8 @@
     </style>
 </head>
 <body>
-    <!-- 1. Kirishdagi 2 soniyalik "beco soccer" banneri -->
-    <div id="splashScreen" role="presentation" aria-label="beco soccer">
+    <!-- 1. Kirishdagi 2 soniyalik "Beco soccer" banneri (#d81b28) -->
+    <div id="splashScreen" role="presentation" aria-label="Beco soccer">
         <div class="splash-beco">𝓑𝓮𝓬𝓸</div>
         <div class="splash-soccer">𝓼𝓸𝓬𝓬𝓮𝓻</div>
     </div>
@@ -545,11 +536,11 @@
         <div id="viewport-3d"></div>
         <canvas id="draw-overlay-canvas"></canvas>
 
-        <!-- Yuqori HUD: Chapda klublar nomi va raqib yulduz futbolchi, o'rtada hisob, o'ngda menyular -->
+        <!-- Yuqori HUD -->
         <header class="top-hud" aria-label="Yuqori hisob va menyular">
             <div class="min-w-0">
                 <div class="text-[9px] uppercase tracking-wider font-extrabold text-emerald-300">
-                    KLUBLAR / FUTBOLCHILAR (112x74 3D)
+                    11v11 JAMOALAR • 112x74 3D MAYDON
                 </div>
                 <div id="hud-clubs" class="text-xs sm:text-sm font-black text-white truncate">
                     Sevilla FC (#10) vs Real Madrid • Erling Haaland (#9)
@@ -597,13 +588,13 @@
 
         <div id="toast-msg" role="status" aria-live="polite">GOL!</div>
 
-        <!-- Pastki boshqaruv: Bosqichni boshlash PLAY, Maydon/Kamera burchagi, Chizish holati va PAS tugmasi -->
+        <!-- Pastki boshqaruv -->
         <div class="bottom-controls">
             <div class="flex flex-wrap items-center gap-2">
-                <div id="pre-play-bar" class="flex items-center gap-2.5 rounded-2xl bg-slate-950/90 border border-emerald-400/40 px-3.5 py-2 backdrop-blur-md">
+                <div id="pre-play-bar" class="flex items-center gap-2.5 rounded-2xl bg-slate-950/90 border border-emerald-400/40 px-3.5 py-2">
                     <div>
                         <div id="pre-play-title" class="text-xs font-black text-emerald-300">1-BOSQICH • 1-MAVSUM</div>
-                        <div id="pre-play-desc" class="text-[10px] text-slate-200 font-semibold">Boshlash uchun "Play" bosing</div>
+                        <div id="pre-play-desc" class="text-[10px] text-slate-200 font-semibold">11v11 o'yinni boshlash uchun "Play" bosing</div>
                     </div>
                     <button id="btn-play-stage" type="button" class="play-stage-btn">
                         <span>▶</span>
@@ -611,8 +602,8 @@
                     </button>
                 </div>
 
-                <!-- Tezkor kamera va maydon holati tugmalari (Gorizontal, Vertikal, Tepadan, Pastdan) -->
-                <div class="flex items-center gap-1 rounded-2xl bg-slate-950/88 border border-white/15 px-2 py-1.5 backdrop-blur-md">
+                <!-- Tezkor kamera va maydon holati tugmalari -->
+                <div class="flex items-center gap-1 rounded-2xl bg-slate-950/90 border border-white/15 px-2 py-1.5">
                     <button id="btn-cam-horiz" type="button" class="cam-view-pill active-view">Gorizontal</button>
                     <button id="btn-cam-vert" type="button" class="cam-view-pill">Vertikal</button>
                     <button id="btn-cam-top" type="button" class="cam-view-pill">Tepadan</button>
@@ -620,12 +611,12 @@
                 </div>
             </div>
 
-            <div class="hidden md:flex items-center px-3.5 py-1.5 rounded-xl bg-slate-950/85 border border-white/15 text-[11px] font-bold text-amber-300 backdrop-blur-md">
-                <span id="drawn-summary-label">To'p sizda — hamma to'xtab turibdi, chizma chizing!</span>
+            <div class="hidden md:flex items-center px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-white/15 text-[11px] font-bold text-amber-300">
+                <span id="drawn-summary-label">To'p sizda — barcha 22 futbolchi to'xtab turibdi, chizma chizing!</span>
             </div>
 
             <div class="flex items-center gap-2">
-                <button id="btn-pass" type="button" class="pass-action-btn" title="Jamoadoshga pas berish (Q)">
+                <button id="btn-pass" type="button" class="pass-action-btn" title="10 jamoadoshdan biriga pas berish (Q)">
                     <span>🤝</span>
                     <span>Pas (Q)</span>
                 </button>
@@ -636,7 +627,7 @@
         <div id="modal-backdrop" class="overlay-backdrop hidden" role="dialog" aria-modal="true">
             <div class="modal-panel">
                 <div id="modal-tag" class="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1.5">
-                    BECO SOCCER 3D
+                    BECO SOCCER 3D • 11v11
                 </div>
                 <h1 id="modal-heading" class="text-xl sm:text-2xl font-black text-white mb-1">
                     Sarlavha
@@ -645,15 +636,14 @@
                     Tavsif
                 </p>
 
-                <!-- 1. 4 ta futbolchi-odamdan bittasini doimiy tanlash (to'liq odam tanasi rasmi bilan) -->
+                <!-- 1. 4 ta boshlang'ich qahramondan bittasini doimiy tanlash -->
                 <div id="sec-char-select" class="hidden text-left">
                     <div id="char-select-grid" class="char-grid"></div>
                 </div>
 
-                <!-- 2. PROFIL MENYUSI: Chapda hozirgi odam tanasi, o'ngda to'rtburchak rasm-tugmalar -->
+                <!-- 2. PROFIL MENYUSI -->
                 <div id="sec-profile-custom" class="hidden">
                     <div class="profile-split-layout">
-                        <!-- Chap tomon: Hozirgi ko'rinish (to'liq odam tanasi, soyasiz) -->
                         <div class="profile-left-preview">
                             <div class="w-full flex items-center justify-between text-[10px] font-extrabold text-emerald-300 uppercase">
                                 <span id="prof-char-name">SARDORBEK</span>
@@ -666,7 +656,6 @@
                             </div>
                         </div>
 
-                        <!-- O'ng tomon: To'rtburchak bo'lim tugmalari va narsalar rasmi -->
                         <div class="flex flex-col justify-between">
                             <div>
                                 <div id="profile-cat-tabs" class="profile-cat-tabs"></div>
@@ -677,7 +666,7 @@
                     </div>
                 </div>
 
-                <!-- 3. Mavsum xaritasi (pastdan tepaga 13 bosqich + muhit rasmi va yashil chim maydon) -->
+                <!-- 3. Mavsum xaritasi -->
                 <div id="sec-season-map" class="hidden">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
                         <span id="map-season-label" class="text-xs font-black text-emerald-300">1-MAVSUM (1–13 BOSQICH)</span>
@@ -697,7 +686,7 @@
                     </div>
                 </div>
 
-                <!-- 4. Mavsum yakuni: 5 ta klubdan birini tanlash -->
+                <!-- 4. Mavsum yakuni: 5 ta klub -->
                 <div id="sec-season-end" class="hidden text-left space-y-3 my-2">
                     <div id="season-end-summary" class="p-3 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-200"></div>
                     <div class="text-xs font-black text-amber-300">
@@ -706,7 +695,7 @@
                     <div id="five-clubs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                 </div>
 
-                <!-- 5. Har 3 mavsumda "Oltin to'p" marosimi, "Sardon" va mashhur futbolchi raqib gollari -->
+                <!-- 5. Har 3 mavsumda Oltin to'p va Sardon -->
                 <div id="sec-career-awards" class="hidden text-left space-y-2.5 my-2">
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
@@ -735,18 +724,18 @@
                     </div>
                 </div>
 
-                <!-- 6. Qanday o'ynaladi (Qo'llanma) -->
+                <!-- 6. Qanday o'ynaladi -->
                 <div id="sec-how-to-play" class="hidden text-left space-y-2 my-2 text-xs text-slate-200">
                     <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
-                        <div><strong class="text-emerald-300">1. Aylanmasdan faqat chizma bo'ylab trayektoriya:</strong> To'p sizda payti chiziq chizing — to'p burilmasdan yoki aylanmasdan, aynan siz chizgan chizma bo'ylab harakatlanadi.</div>
-                        <div><strong class="text-sky-300">2. Sichqoncha bilan maydonni boshqarish:</strong> Sichqonchani bosib tepaga/pastga sursangiz — tepadan yoki pastdan ko'rsatish; chapga/o'ngga sursangiz — maydon gorizontal/vertikal ko'rinish va burchak bo'ylab boshqariladi.</div>
-                        <div><strong class="text-amber-300">3. "Q" tugmasi va "Pas" tugmasi:</strong> "Q" (yoki "Pas" tugmasi) bosilganda to'p jamoadoshga uzatiladi, u to'pni oyog'ida to'xtatib, sizning chizishingizni kutadi.</div>
-                        <div><strong class="text-rose-300">4. To'p sizda payti hamma to'xtab turadi:</strong> To'p sizda yoki jamoadoshda bo'lganda jamoadoshlar, raqiblar va darvozabon qimirlamaydi — toki siz chizib tepmaguningizcha.</div>
+                        <div><strong class="text-emerald-300">1. To'liq 11v11 tarkib (22 futbolchi):</strong> Har bir jamoada 11 nafar futbolchi (1 darvozabon + 10 maydon o'yinchisi) o'ynaydi.</div>
+                        <div><strong class="text-sky-300">2. Aylanmasdan faqat chizma bo'ylab trayektoriya:</strong> To'p sizda payti chiziq chizing — to'p aylanmasdan yoki yon tomonga og'masdan, aynan siz chizgan chizma bo'ylab harakatlanadi.</div>
+                        <div><strong class="text-amber-300">3. Sichqoncha bilan maydon va kamera:</strong> To'p ustidan chizsangiz zarba beriladi; boshqa joydan tepaga/pastga va chapga/o'ngga sursangiz maydon burchagi o'zgaradi.</div>
+                        <div><strong class="text-rose-300">4. "Q" / "Pas" va qimirlamay turish:</strong> "Q" (yoki "Pas") bosilganda 10 jamoadoshingizdan biriga pas beriladi. To'p sizda yoki jamoadoshda bo'lganda barcha 22 futbolchi qimirlamay turadi!</div>
                         <div><strong class="text-purple-300">5. Aut (yon chiziq) qoidasi:</strong> To'pni <em>sizning jamoangiz</em> autga chiqarsa — o'yin tugaydi; <em>raqib</em> autga chiqarsa — o'yin tugamaydi va to'p chiqqan joydan siz boshlaysiz.</div>
                     </div>
                 </div>
 
-                <!-- 7. Nastroyka (Sozlamalar) -->
+                <!-- 7. Nastroyka -->
                 <div id="sec-nastroyka" class="hidden text-left space-y-2.5 my-2">
                     <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10">
                         <div>
@@ -802,16 +791,17 @@
             // =========================================================================
             // 1. KONSTANTALAR VA OVOZ TIZIMI
             // =========================================================================
-            const STORAGE_KEY = 'beco_soccer_3d_complete_uz_v5';
+            const STORAGE_KEY = 'beco_soccer_3d_11v11_fast_v6';
             const TOTAL_STAGES = 1000;
             const STAGES_PER_SEASON = 13;
             const TOTAL_SEASONS = Math.ceil(TOTAL_STAGES / STAGES_PER_SEASON);
 
-            // Kattalashtirilgan 3D maydon o'lchamlari (112 x 74 birlik)
+            // 112 x 74 o'lchamli keng 3D maydon
             const PITCH = {
-                halfW: 37,       // Kengligi: 74 birlik (-37 .. +37)
-                halfL: 56,       // Uzunligi: 112 birlik (-56 .. +56)
+                halfW: 37,
+                halfL: 56,
                 goalZ: -55.0,
+                homeGoalZ: 55.0,
                 goalHalfW: 7.4,
                 goalH: 3.4,
                 ballR: 0.44
@@ -831,7 +821,7 @@
                     }
                     return this.ctx;
                 },
-                tone(f0, f1, dur, type = 'sine', vol = 0.14, delay = 0) {
+                tone(f0, f1, dur, type = 'sine', vol = 0.13, delay = 0) {
                     const ctx = this.ensure();
                     if (!ctx) return;
                     const t = ctx.currentTime + delay;
@@ -848,90 +838,44 @@
                     osc.start(t);
                     osc.stop(t + dur + 0.02);
                 },
-                kick(power = 0.7) {
-                    this.tone(140 + power * 95, 48, 0.13, 'triangle', 0.22);
-                },
-                pass() {
-                    this.tone(285, 165, 0.11, 'sine', 0.15);
-                },
-                trap() {
-                    this.tone(215, 130, 0.09, 'triangle', 0.15);
-                },
-                whistle() {
-                    this.tone(2400, 2100, 0.16, 'sine', 0.12);
-                },
-                hit() {
-                    this.tone(200, 75, 0.12, 'sawtooth', 0.12);
-                },
+                kick(power = 0.7) { this.tone(140 + power * 95, 48, 0.12, 'triangle', 0.2); },
+                pass() { this.tone(285, 165, 0.1, 'sine', 0.14); },
+                trap() { this.tone(215, 130, 0.09, 'triangle', 0.14); },
+                whistle() { this.tone(2400, 2100, 0.15, 'sine', 0.11); },
+                hit() { this.tone(200, 75, 0.11, 'sawtooth', 0.11); },
                 goal() {
-                    this.tone(523.25, 523.25, 0.12, 'triangle', 0.16, 0);
-                    this.tone(659.25, 659.25, 0.12, 'triangle', 0.16, 0.1);
-                    this.tone(783.99, 1046.5, 0.32, 'triangle', 0.2, 0.2);
+                    this.tone(523.25, 523.25, 0.12, 'triangle', 0.15, 0);
+                    this.tone(659.25, 659.25, 0.12, 'triangle', 0.15, 0.1);
+                    this.tone(783.99, 1046.5, 0.3, 'triangle', 0.19, 0.2);
                 },
                 ceremony() {
                     [523.25, 659.25, 783.99, 1046.5].forEach((fr, idx) => {
-                        this.tone(fr, fr * 1.03, 0.22, 'triangle', 0.18, idx * 0.11);
+                        this.tone(fr, fr * 1.03, 0.2, 'triangle', 0.16, idx * 0.1);
                     });
                 }
             };
 
             // =========================================================================
-            // 2. DOIMIY 4 FUTBOLCHI-ODAM, HAYOTDAGI MASHHUR FUTBOLCHILAR, KIYIM, BUTSI, SOCH
+            // 2. DOIMIY 4 QAHRAMON, HAYOTDAGI MASHHUR FUTBOLCHILAR VA KATALOGLAR
             // =========================================================================
             const FOUR_CHARACTERS = [
-                {
-                    id: 'c_sardor',
-                    name: 'Sardorbek',
-                    role: 'Hujumchi',
-                    skin: '#f1c27d',
-                    defaultHair: 'short',
-                    defaultHairColor: '#1e1b4b',
-                    build: 'athletic',
-                    defaultBoot: 'boot_sky'
-                },
-                {
-                    id: 'c_zayn',
-                    name: 'Zayniddin',
-                    role: 'Aniq Zarba Usta',
-                    skin: '#c68642',
-                    defaultHair: 'wave',
-                    defaultHairColor: '#0f172a',
-                    build: 'lean',
-                    defaultBoot: 'boot_gold'
-                },
-                {
-                    id: 'c_lukas',
-                    name: 'Lukas',
-                    role: 'Qudratli Zarba',
-                    skin: '#ffdbac',
-                    defaultHair: 'spiky',
-                    defaultHairColor: '#92400e',
-                    build: 'strong',
-                    defaultBoot: 'boot_crimson'
-                },
-                {
-                    id: 'c_kenji',
-                    name: 'Kenji',
-                    role: 'Pas va Teknika',
-                    skin: '#e0ac69',
-                    defaultHair: 'band',
-                    defaultHairColor: '#18181b',
-                    build: 'agile',
-                    defaultBoot: 'boot_emerald'
-                }
+                { id: 'c_sardor', name: 'Sardorbek', role: 'Hujumchi', skin: '#f1c27d', defaultHair: 'short', defaultHairColor: '#1e1b4b', build: 'athletic', defaultBoot: 'boot_sky' },
+                { id: 'c_zayn', name: 'Zayniddin', role: 'Aniq Zarba Usta', skin: '#c68642', defaultHair: 'wave', defaultHairColor: '#0f172a', build: 'lean', defaultBoot: 'boot_gold' },
+                { id: 'c_lukas', name: 'Lukas', role: 'Qudratli Zarba', skin: '#ffdbac', defaultHair: 'spiky', defaultHairColor: '#92400e', build: 'strong', defaultBoot: 'boot_crimson' },
+                { id: 'c_kenji', name: 'Kenji', role: 'Pas va Teknika', skin: '#e0ac69', defaultHair: 'band', defaultHairColor: '#18181b', build: 'agile', defaultBoot: 'boot_emerald' }
             ];
 
-            // Hayotdagi mashhur futbolchilar (raqib futbolchilar, maydon raqiblari va liga to'purarlari)
+            // Hayotdagi mashhur futbolchilar (11v11 raqib tarkibi va liga to'purarlari uchun)
             const REAL_WORLD_PLAYERS = [
                 { name: 'Erling Haaland', club: 'Manchester City', number: 9, role: 'Markaziy hujumchi', skin: '#ffdbac', hairStyle: 'wave', hairColor: '#eab308', build: 'strong', goals: 6, trophies: 1 },
-                { name: 'Lionel Messi', club: 'Inter Miami / Albiceleste', number: 10, role: 'Hujumkor pleymeyker', skin: '#f1c27d', hairStyle: 'short', hairColor: '#451a03', build: 'agile', goals: 5, trophies: 1 },
-                { name: 'Kylian Mbappe', club: 'Real Madrid', number: 9, role: 'Tezkor hujumchi', skin: '#c68642', hairStyle: 'short', hairColor: '#0f172a', build: 'athletic', goals: 5, trophies: 0 },
+                { name: 'Lionel Messi', club: 'Inter Miami', number: 10, role: 'Pleymeyker', skin: '#f1c27d', hairStyle: 'short', hairColor: '#451a03', build: 'agile', goals: 5, trophies: 1 },
+                { name: 'Kylian Mbappe', club: 'Real Madrid', number: 9, role: 'Hujumchi', skin: '#c68642', hairStyle: 'short', hairColor: '#0f172a', build: 'athletic', goals: 5, trophies: 0 },
                 { name: 'Jude Bellingham', club: 'Real Madrid', number: 5, role: 'Yarim himoyachi', skin: '#c68642', hairStyle: 'curly', hairColor: '#111827', build: 'athletic', goals: 4, trophies: 0 },
                 { name: 'Kevin De Bruyne', club: 'Manchester City', number: 17, role: 'Uzatma ustasi', skin: '#ffdbac', hairStyle: 'short', hairColor: '#d97706', build: 'athletic', goals: 3, trophies: 0 },
-                { name: 'Vinicius Jr', club: 'Real Madrid', number: 7, role: 'Chap qanot hujumchisi', skin: '#8d5524', hairStyle: 'curly', hairColor: '#0f172a', build: 'agile', goals: 4, trophies: 0 },
-                { name: 'Mohamed Salah', club: 'Liverpool FC', number: 11, role: "O'ng qanot hujumchisi", skin: '#c68642', hairStyle: 'curly', hairColor: '#1e1b4b', build: 'athletic', goals: 4, trophies: 0 },
-                { name: 'Rodri', club: 'Manchester City', number: 16, role: 'Tayanch yarim himoyachi', skin: '#f1c27d', hairStyle: 'short', hairColor: '#334155', build: 'strong', goals: 2, trophies: 0 },
-                { name: 'Bukayo Saka', club: 'Arsenal', number: 7, role: "O'ng vinger", skin: '#8d5524', hairStyle: 'short', hairColor: '#111827', build: 'agile', goals: 3, trophies: 0 },
+                { name: 'Vinicius Jr', club: 'Real Madrid', number: 7, role: 'Chap vinger', skin: '#8d5524', hairStyle: 'curly', hairColor: '#0f172a', build: 'agile', goals: 4, trophies: 0 },
+                { name: 'Mohamed Salah', club: 'Liverpool FC', number: 11, role: "O'ng vinger", skin: '#c68642', hairStyle: 'curly', hairColor: '#1e1b4b', build: 'athletic', goals: 4, trophies: 0 },
+                { name: 'Rodri', club: 'Manchester City', number: 16, role: 'Tayanch yarim himoya', skin: '#f1c27d', hairStyle: 'short', hairColor: '#334155', build: 'strong', goals: 2, trophies: 0 },
+                { name: 'Bukayo Saka', club: 'Arsenal', number: 7, role: "O'ng qanot", skin: '#8d5524', hairStyle: 'short', hairColor: '#111827', build: 'agile', goals: 3, trophies: 0 },
                 { name: 'Lamine Yamal', club: 'FC Barcelona', number: 19, role: 'Yosh vinger', skin: '#c68642', hairStyle: 'curly', hairColor: '#090d16', build: 'lean', goals: 3, trophies: 0 }
             ];
 
@@ -1036,16 +980,9 @@
 
             function defaultRivalsFromRealPlayers() {
                 return REAL_WORLD_PLAYERS.map((p) => ({
-                    name: p.name,
-                    club: p.club,
-                    number: p.number,
-                    role: p.role,
-                    skin: p.skin,
-                    hairStyle: p.hairStyle,
-                    hairColor: p.hairColor,
-                    build: p.build,
-                    goals: p.goals,
-                    trophies: p.trophies
+                    name: p.name, club: p.club, number: p.number, role: p.role,
+                    skin: p.skin, hairStyle: p.hairStyle, hairColor: p.hairColor, build: p.build,
+                    goals: p.goals, trophies: p.trophies
                 }));
             }
 
@@ -1069,19 +1006,11 @@
                     ballonDorCount: 0,
                     lastCeremonySeason: 0,
                     collectedParts: {
-                        curly_hair: 0,
-                        pro_boots: 0,
-                        captain_band: 0,
-                        mohawk_hair: 0,
-                        pro_visor: 0,
-                        golden_gloves: 0,
-                        neon_boots: 0
+                        curly_hair: 0, pro_boots: 0, captain_band: 0,
+                        mohawk_hair: 0, pro_visor: 0, golden_gloves: 0, neon_boots: 0
                     },
                     equippedAccessories: {
-                        captain_band: false,
-                        golden_gloves: false,
-                        pro_visor: false,
-                        pro_socks: true
+                        captain_band: false, golden_gloves: false, pro_visor: false, pro_socks: true
                     },
                     rivals: defaultRivalsFromRealPlayers()
                 };
@@ -1116,28 +1045,14 @@
             let career = loadStateData();
             SoundFX.enabled = career.soundEnabled;
 
-            function getCharObj() {
-                return FOUR_CHARACTERS.find((c) => c.id === career.characterId) || FOUR_CHARACTERS[0];
-            }
-
-            function getBootObj() {
-                return BOOT_CATALOG.find((b) => b.id === career.bootId) || BOOT_CATALOG[0];
-            }
-
-            function isItemUnlocked(dropId, totalParts) {
-                if (!dropId || !totalParts) return true;
-                return (career.collectedParts[dropId] || 0) >= totalParts;
-            }
-
-            function isNationalUnlocked() {
-                return career.totalGoals >= 6 || career.currentStage >= 14;
-            }
-
+            function getCharObj() { return FOUR_CHARACTERS.find((c) => c.id === career.characterId) || FOUR_CHARACTERS[0]; }
+            function getBootObj() { return BOOT_CATALOG.find((b) => b.id === career.bootId) || BOOT_CATALOG[0]; }
+            function isItemUnlocked(dropId, totalParts) { return !dropId || !totalParts || (career.collectedParts[dropId] || 0) >= totalParts; }
+            function isNationalUnlocked() { return career.totalGoals >= 6 || career.currentStage >= 14; }
             function getActiveKit() {
                 if (career.useNationalKit && isNationalUnlocked()) return NATIONAL_KIT;
                 return ALL_CLUBS.find((c) => c.id === career.clubId) || PASSIVE_CLUBS[0];
             }
-
             function getSardonRank() {
                 const index = career.totalGoals * 2 + Object.keys(career.wonStages).length * 3 + career.ballonDorCount * 20;
                 if (index >= 120) return 'ULUG‘ SARDON';
@@ -1147,7 +1062,7 @@
             }
 
             // =========================================================================
-            // 3. TO'LIQ ODAM TANASI (SOYASIZ) VA TEZKOR KESH / OLDINDAN TAYYORLASH
+            // 3. 2D TO'LIQ ODAM TANASI (SOYASIZ) VA TEZKOR KESH
             // =========================================================================
             function renderFullBody2D(canvasEl, cfg) {
                 const ctx = canvasEl.getContext('2d');
@@ -1170,7 +1085,6 @@
                 ctx.lineCap = 'round';
                 ctx.lineJoin = 'round';
 
-                // Ikki bo'g'imli oyoqlar + getri + butsa (Soya YO'Q)
                 [-1, 1].forEach((side) => {
                     const hipX = side * 9;
                     const kneeX = side * 11;
@@ -1247,7 +1161,6 @@
                         ctx.fillStyle = '#facc15';
                         ctx.fillRect(elX - 5, elY - 5, 10, 5);
                     }
-
                     if (cfg.hasGloves) {
                         ctx.fillStyle = '#38bdf8';
                         ctx.beginPath();
@@ -1270,12 +1183,6 @@
                 ctx.arc(-5.5, headY - 1, 2.1, 0, Math.PI * 2);
                 ctx.arc(5.5, headY - 1, 2.1, 0, Math.PI * 2);
                 ctx.fill();
-
-                ctx.strokeStyle = '#7c2d12';
-                ctx.lineWidth = 1.6;
-                ctx.beginPath();
-                ctx.arc(0, headY + 3, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
-                ctx.stroke();
 
                 if (cfg.hasVisor) {
                     ctx.fillStyle = 'rgba(244, 63, 94, 0.85)';
@@ -1346,102 +1253,44 @@
                 if (kind === 'jersey') {
                     g.fillStyle = opts.primary || '#1d4ed8';
                     g.beginPath();
-                    g.moveTo(14, 14);
-                    g.lineTo(24, 10);
-                    g.lineTo(40, 10);
-                    g.lineTo(50, 14);
-                    g.lineTo(56, 28);
-                    g.lineTo(47, 32);
-                    g.lineTo(45, 54);
-                    g.lineTo(19, 54);
-                    g.lineTo(17, 32);
-                    g.lineTo(8, 28);
-                    g.closePath();
-                    g.fill();
+                    g.moveTo(14, 14); g.lineTo(24, 10); g.lineTo(40, 10); g.lineTo(50, 14);
+                    g.lineTo(56, 28); g.lineTo(47, 32); g.lineTo(45, 54); g.lineTo(19, 54);
+                    g.lineTo(17, 32); g.lineTo(8, 28); g.closePath(); g.fill();
                     g.strokeStyle = opts.secondary || '#facc15';
-                    g.lineWidth = 3;
-                    g.stroke();
+                    g.lineWidth = 3; g.stroke();
                     g.fillStyle = opts.secondary || '#facc15';
                     g.fillRect(29, 11, 6, 42);
                 } else if (kind === 'boot') {
                     g.fillStyle = opts.color || '#38bdf8';
                     g.beginPath();
-                    g.moveTo(12, 24);
-                    g.lineTo(28, 24);
-                    g.lineTo(35, 36);
-                    g.lineTo(54, 40);
-                    g.quadraticCurveTo(56, 48, 48, 49);
-                    g.lineTo(12, 49);
-                    g.closePath();
-                    g.fill();
+                    g.moveTo(12, 24); g.lineTo(28, 24); g.lineTo(35, 36); g.lineTo(54, 40);
+                    g.quadraticCurveTo(56, 48, 48, 49); g.lineTo(12, 49); g.closePath(); g.fill();
                     g.fillStyle = opts.sole || '#0f172a';
                     g.fillRect(12, 47, 40, 4);
-                    g.fillRect(15, 51, 4, 3);
-                    g.fillRect(29, 51, 4, 3);
-                    g.fillRect(43, 51, 4, 3);
                 } else if (kind === 'hair') {
                     g.fillStyle = '#f1c27d';
-                    g.beginPath();
-                    g.arc(32, 36, 15, 0, Math.PI * 2);
-                    g.fill();
+                    g.beginPath(); g.arc(32, 36, 15, 0, Math.PI * 2); g.fill();
                     g.fillStyle = opts.color || '#111827';
-                    const st = opts.style || 'short';
-                    if (st === 'curly') {
-                        for (let i = 0; i < 8; i++) {
-                            const a = Math.PI * 0.9 + (i / 7) * Math.PI * 1.2;
-                            g.beginPath();
-                            g.arc(32 + Math.cos(a) * 14, 34 + Math.sin(a) * 13, 6, 0, Math.PI * 2);
-                            g.fill();
-                        }
-                    } else if (st === 'spiky') {
-                        g.beginPath();
-                        g.moveTo(17, 30);
-                        g.lineTo(20, 13);
-                        g.lineTo(32, 10);
-                        g.lineTo(44, 13);
-                        g.lineTo(47, 30);
-                        g.closePath();
-                        g.fill();
-                    } else if (st === 'mohawk') {
-                        g.fillRect(28, 10, 8, 15);
-                    } else {
-                        g.beginPath();
-                        g.arc(32, 33, 15.5, Math.PI, Math.PI * 2);
-                        g.fill();
-                    }
+                    g.beginPath(); g.arc(32, 33, 15.5, Math.PI, Math.PI * 2); g.fill();
                 } else if (kind === 'swatch') {
                     g.fillStyle = opts.color || '#eab308';
-                    g.beginPath();
-                    g.roundRect(12, 12, 40, 40, 12);
-                    g.fill();
-                    g.strokeStyle = '#ffffff';
-                    g.lineWidth = 2.5;
-                    g.stroke();
+                    g.beginPath(); g.roundRect(12, 12, 40, 40, 12); g.fill();
+                    g.strokeStyle = '#ffffff'; g.lineWidth = 2.5; g.stroke();
                 } else if (kind === 'number') {
                     g.fillStyle = '#0f172a';
-                    g.beginPath();
-                    g.roundRect(10, 10, 44, 44, 11);
-                    g.fill();
-                    g.strokeStyle = '#38bdf8';
-                    g.lineWidth = 2.5;
-                    g.stroke();
+                    g.beginPath(); g.roundRect(10, 10, 44, 44, 11); g.fill();
+                    g.strokeStyle = '#38bdf8'; g.lineWidth = 2.5; g.stroke();
                     g.fillStyle = '#facc15';
                     g.font = '900 22px Inter, sans-serif';
-                    g.textAlign = 'center';
-                    g.textBaseline = 'middle';
+                    g.textAlign = 'center'; g.textBaseline = 'middle';
                     g.fillText(String(opts.num || 10), 32, 33);
                 } else if (kind === 'accessory') {
                     g.fillStyle = opts.color || '#facc15';
-                    g.beginPath();
-                    g.roundRect(14, 20, 36, 24, 8);
-                    g.fill();
-                    g.strokeStyle = '#ffffff';
-                    g.lineWidth = 2;
-                    g.stroke();
+                    g.beginPath(); g.roundRect(14, 20, 36, 24, 8); g.fill();
+                    g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.stroke();
                     g.fillStyle = '#0f172a';
                     g.font = '900 14px Inter, sans-serif';
-                    g.textAlign = 'center';
-                    g.textBaseline = 'middle';
+                    g.textAlign = 'center'; g.textBaseline = 'middle';
                     g.fillText('C', 32, 33);
                 }
 
@@ -1449,59 +1298,45 @@
                 return createSquareArtwork(kind, opts);
             }
 
-            // 2 soniyalik kirish vaqtida barcha rasmlarni darhol oldindan tayyorlash
             function preRenderAllArtworks() {
-                ALL_CLUBS.concat(NATIONAL_KIT).forEach((k) => {
-                    createSquareArtwork('jersey', { primary: k.primary, secondary: k.secondary });
-                });
-                BOOT_CATALOG.forEach((b) => {
-                    createSquareArtwork('boot', { color: b.color, sole: b.sole });
-                });
-                HAIR_CATALOG.forEach((h) => {
-                    createSquareArtwork('hair', { style: h.id, color: career.hairColor });
-                });
-                HAIR_COLORS.forEach((hc) => {
-                    createSquareArtwork('swatch', { color: hc.hex });
-                });
-                ACCESSORY_CATALOG.forEach((acc) => {
-                    createSquareArtwork('accessory', { color: acc.color });
-                });
-                [1, 5, 7, 8, 9, 10, 11, 16, 17, 19, 99].forEach((n) => {
-                    createSquareArtwork('number', { num: n });
-                });
+                ALL_CLUBS.concat(NATIONAL_KIT).forEach((k) => createSquareArtwork('jersey', { primary: k.primary, secondary: k.secondary }));
+                BOOT_CATALOG.forEach((b) => createSquareArtwork('boot', { color: b.color, sole: b.sole }));
+                HAIR_CATALOG.forEach((h) => createSquareArtwork('hair', { style: h.id, color: career.hairColor }));
+                HAIR_COLORS.forEach((hc) => createSquareArtwork('swatch', { color: hc.hex }));
+                ACCESSORY_CATALOG.forEach((acc) => createSquareArtwork('accessory', { color: acc.color }));
+                [1, 5, 7, 8, 9, 10, 11, 16, 17, 19, 99].forEach((n) => createSquareArtwork('number', { num: n }));
             }
 
             // =========================================================================
-            // 4. THREE.JS KATTALASHTIRILGAN 112x74 3D MAYDON VA SOYASIZ ODAM TANASI
+            // 4. YUQUORI TEZLIKDAGI 3D ENGINE (UMUMIY GEOMETRIYA/MATERIAL VA 11v11 = 22 FUTBOLCHI)
             // =========================================================================
             const viewport3d = document.getElementById('viewport-3d');
             const scene = new THREE.Scene();
             scene.background = new THREE.Color('#081e14');
-            scene.fog = new THREE.FogExp2('#081e14', 0.0058);
+            scene.fog = new THREE.FogExp2('#081e14', 0.0052);
 
-            // Maydon va kamera boshqaruv holati (Gorizontal, Vertikal, Tepadan, Pastdan)
             const fieldCamCtrl = {
-                yaw: 0,          // Chapga/o'ngga surish: 0 = Gorizontal/standart, ~Math.PI/2 = Vertikal/yon burilish
-                pitch: 0.44,     // Tepaga/pastga surish: yuqori (tepadan) <-> pastki (pastdan ko'rsatish)
-                distance: 46.0,  // Masofa (scroll bilan ham sozlanadi)
-                preset: 'horiz'  // 'horiz' | 'vert' | 'top' | 'low' | 'custom'
+                yaw: 0,
+                pitch: 0.46,
+                distance: 48.0,
+                preset: 'horiz'
             };
 
-            const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 280);
-            camera.position.set(0, 21.5, 46.0);
+            const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 260);
+            camera.position.set(0, 22.0, 48.0);
             camera.lookAt(0, 1.4, -8);
 
-            const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            // Qotishsiz 60 FPS uchun: antialias: false, pixelRatio <= 1.25, shadowMap: false
+            const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
             renderer.setSize(window.innerWidth, window.innerHeight);
-            // QAT'IY QOIDA: Hech qanday soya yo'q
             renderer.shadowMap.enabled = false;
             viewport3d.appendChild(renderer.domElement);
 
-            const hemiLight = new THREE.HemisphereLight('#ffffff', '#14532d', 1.18);
+            const hemiLight = new THREE.HemisphereLight('#ffffff', '#14532d', 1.25);
             scene.add(hemiLight);
 
-            const dirLight = new THREE.DirectionalLight('#fffbeb', 0.85);
+            const dirLight = new THREE.DirectionalLight('#fffbeb', 0.75);
             dirLight.position.set(24, 42, 32);
             dirLight.castShadow = false;
             scene.add(dirLight);
@@ -1517,7 +1352,7 @@
                     g.fillStyle = i % 2 === 0 ? '#16a34a' : '#15803d';
                     g.fillRect(0, i * sh, c.width, sh + 1);
                 }
-                g.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+                g.strokeStyle = 'rgba(255, 255, 255, 0.92)';
                 g.lineWidth = 8;
                 g.strokeRect(20, 20, c.width - 40, c.height - 40);
 
@@ -1533,82 +1368,57 @@
                 g.strokeRect(c.width / 2 - 145, 20, 290, 175);
                 g.strokeRect(c.width / 2 - 145, c.height - 195, 290, 175);
 
-                const tex = new THREE.CanvasTexture(c);
-                tex.anisotropy = 4;
-                return tex;
+                return new THREE.CanvasTexture(c);
             }
 
             const pitchMesh = new THREE.Mesh(
                 new THREE.PlaneGeometry(PITCH.halfW * 2 + 3, PITCH.halfL * 2 + 3),
-                new THREE.MeshStandardMaterial({ map: createGrassTexture(), roughness: 0.88, metalness: 0.02 })
+                new THREE.MeshLambertMaterial({ map: createGrassTexture() })
             );
             pitchMesh.rotation.x = -Math.PI / 2;
-            pitchMesh.receiveShadow = false;
             scene.add(pitchMesh);
 
-            function build3DGoal() {
+            // Ikkala darvozani qurish (Z = -55 va Z = +55)
+            function build3DGoalAt(zPos, flipZ) {
                 const goalGroup = new THREE.Group();
-                const postMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.3, metalness: 0.2 });
+                const postMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
                 const postR = 0.17;
                 const w = PITCH.goalHalfW * 2;
                 const h = PITCH.goalH;
                 const depth = 2.6;
+                const dDir = flipZ ? 1 : -1;
 
-                const leftPost = new THREE.Mesh(new THREE.CylinderGeometry(postR, postR, h, 14), postMat);
+                const leftPost = new THREE.Mesh(new THREE.CylinderGeometry(postR, postR, h, 8), postMat);
                 leftPost.position.set(-PITCH.goalHalfW, h / 2, 0);
-                goalGroup.add(leftPost);
-
-                const rightPost = new THREE.Mesh(new THREE.CylinderGeometry(postR, postR, h, 14), postMat);
+                const rightPost = new THREE.Mesh(new THREE.CylinderGeometry(postR, postR, h, 8), postMat);
                 rightPost.position.set(PITCH.goalHalfW, h / 2, 0);
-                goalGroup.add(rightPost);
-
-                const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(postR, postR, w + postR * 2, 14), postMat);
+                const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(postR, postR, w + postR * 2, 8), postMat);
                 crossbar.rotation.z = Math.PI / 2;
                 crossbar.position.set(0, h, 0);
-                goalGroup.add(crossbar);
 
-                const netMat = new THREE.MeshBasicMaterial({
-                    color: '#e2e8f0',
-                    wireframe: true,
-                    transparent: true,
-                    opacity: 0.36
-                });
-                const backNet = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 20, 8), netMat);
-                backNet.position.set(0, h / 2, -depth);
-                goalGroup.add(backNet);
+                const netMat = new THREE.MeshBasicMaterial({ color: '#e2e8f0', wireframe: true, transparent: true, opacity: 0.34 });
+                const backNet = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 12, 6), netMat);
+                backNet.position.set(0, h / 2, dDir * depth);
 
-                const topNet = new THREE.Mesh(new THREE.PlaneGeometry(w, depth, 20, 4), netMat);
-                topNet.rotation.x = Math.PI / 2;
-                topNet.position.set(0, h, -depth / 2);
-                goalGroup.add(topNet);
-
-                const sideNetL = new THREE.Mesh(new THREE.PlaneGeometry(depth, h, 4, 8), netMat);
-                sideNetL.rotation.y = Math.PI / 2;
-                sideNetL.position.set(-PITCH.goalHalfW, h / 2, -depth / 2);
-                goalGroup.add(sideNetL);
-
-                const sideNetR = new THREE.Mesh(new THREE.PlaneGeometry(depth, h, 4, 8), netMat);
-                sideNetR.rotation.y = -Math.PI / 2;
-                sideNetR.position.set(PITCH.goalHalfW, h / 2, -depth / 2);
-                goalGroup.add(sideNetR);
-
-                goalGroup.position.set(0, 0, PITCH.goalZ);
+                goalGroup.add(leftPost, rightPost, crossbar, backNet);
+                goalGroup.position.set(0, 0, zPos);
                 scene.add(goalGroup);
             }
-            build3DGoal();
+            build3DGoalAt(PITCH.goalZ, false);
+            build3DGoalAt(PITCH.homeGoalZ, true);
 
             function createBallTexture() {
                 const c = document.createElement('canvas');
-                c.width = 256;
-                c.height = 128;
+                c.width = 128;
+                c.height = 64;
                 const g = c.getContext('2d');
                 g.fillStyle = '#ffffff';
-                g.fillRect(0, 0, 256, 128);
+                g.fillRect(0, 0, 128, 64);
                 g.fillStyle = '#111827';
-                for (let x = 24; x < 256; x += 52) {
-                    for (let y = 24; y < 128; y += 44) {
+                for (let x = 12; x < 128; x += 26) {
+                    for (let y = 12; y < 64; y += 22) {
                         g.beginPath();
-                        g.arc(x + ((y / 44) % 2) * 20, y, 11, 0, Math.PI * 2);
+                        g.arc(x + ((y / 22) % 2) * 10, y, 5.5, 0, Math.PI * 2);
                         g.fill();
                     }
                 }
@@ -1616,116 +1426,131 @@
             }
 
             const ballMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(PITCH.ballR, 24, 24),
-                new THREE.MeshStandardMaterial({ map: createBallTexture(), roughness: 0.35 })
+                new THREE.SphereGeometry(PITCH.ballR, 14, 14),
+                new THREE.MeshLambertMaterial({ map: createBallTexture() })
             );
-            ballMesh.castShadow = false;
-            ballMesh.receiveShadow = false;
             scene.add(ballMesh);
 
-            function createJerseyTexture(primary, secondary, textCol, number) {
+            // UMUMIY (SHARED) GEOMETRIYA VA MATERIAL KESHI — 22 TA FUTBOLCHI UCHUN 60 FPS!
+            const SharedHumanGeo = {
+                hips: new THREE.BoxGeometry(0.68, 0.28, 0.42),
+                torso: new THREE.CylinderGeometry(0.36, 0.32, 0.78, 10),
+                neck: new THREE.CylinderGeometry(0.13, 0.15, 0.18, 8),
+                head: new THREE.SphereGeometry(0.29, 12, 12),
+                eye: new THREE.SphereGeometry(0.036, 6, 6),
+                hairCap: new THREE.SphereGeometry(0.305, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.56),
+                mohawk: new THREE.BoxGeometry(0.1, 0.22, 0.34),
+                visor: new THREE.BoxGeometry(0.38, 0.08, 0.1),
+                band: new THREE.BoxGeometry(0.26, 0.07, 0.26),
+                sleeve: new THREE.CylinderGeometry(0.12, 0.11, 0.26, 7),
+                forearm: new THREE.CylinderGeometry(0.095, 0.08, 0.44, 7),
+                hand: new THREE.SphereGeometry(0.085, 6, 6),
+                thigh: new THREE.CylinderGeometry(0.14, 0.115, 0.44, 8),
+                shin: new THREE.CylinderGeometry(0.11, 0.09, 0.42, 8),
+                boot: new THREE.BoxGeometry(0.22, 0.15, 0.38)
+            };
+
+            const MaterialCache = new Map();
+            function getSharedLambert(hexColor) {
+                if (!MaterialCache.has(hexColor)) {
+                    MaterialCache.set(hexColor, new THREE.MeshLambertMaterial({ color: hexColor }));
+                }
+                return MaterialCache.get(hexColor);
+            }
+
+            const JerseyTexCache = new Map();
+            function getSharedJerseyMaterial(primary, secondary, textCol, number) {
+                const key = `${primary}|${secondary}|${textCol}|${number}`;
+                if (JerseyTexCache.has(key)) return JerseyTexCache.get(key);
+
                 const c = document.createElement('canvas');
-                c.width = 256;
-                c.height = 256;
+                c.width = 128;
+                c.height = 128;
                 const g = c.getContext('2d');
 
                 g.fillStyle = primary;
-                g.fillRect(0, 0, 256, 256);
-
+                g.fillRect(0, 0, 128, 128);
                 g.fillStyle = secondary;
-                g.fillRect(0, 0, 256, 26);
-                g.fillRect(0, 224, 256, 32);
-                g.fillRect(114, 0, 28, 256);
+                g.fillRect(0, 0, 128, 14);
+                g.fillRect(0, 112, 128, 16);
+                g.fillRect(57, 0, 14, 128);
 
                 g.fillStyle = primary;
                 g.beginPath();
-                g.arc(128, 128, 52, 0, Math.PI * 2);
+                g.arc(64, 64, 26, 0, Math.PI * 2);
                 g.fill();
 
                 g.fillStyle = textCol;
-                g.font = '900 72px Inter, sans-serif';
+                g.font = '900 36px Inter, sans-serif';
                 g.textAlign = 'center';
                 g.textBaseline = 'middle';
-                g.fillText(String(number), 128, 132);
+                g.fillText(String(number), 64, 66);
 
-                return new THREE.CanvasTexture(c);
+                const mat = new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c) });
+                JerseyTexCache.set(key, mat);
+                return mat;
             }
 
-            // Kattalashtirilgan 112x74 maydonga moslashtirilgan 3D odam tanasi (doira/shar bosh, soyasiz)
+            const EyeBlackMat = new THREE.MeshBasicMaterial({ color: '#0f172a' });
+            const VisorRedMat = new THREE.MeshBasicMaterial({ color: '#f43f5e' });
+            const BandGoldMat = new THREE.MeshBasicMaterial({ color: '#facc15' });
+
+            // Yengil, soyasiz, doira/shar boshli 3D odam tanasi
             function create3DHumanModel(opts) {
                 const root = new THREE.Group();
-                const skinMat = new THREE.MeshStandardMaterial({ color: opts.skin, roughness: 0.6 });
-                const hairMat = new THREE.MeshStandardMaterial({ color: opts.hairColor || '#111827', roughness: 0.75 });
-                const shortsMat = new THREE.MeshStandardMaterial({ color: opts.shorts || '#0f172a', roughness: 0.65 });
-                const bootMat = new THREE.MeshStandardMaterial({ color: opts.bootColor || '#38bdf8', roughness: 0.35 });
-                const jerseyTex = createJerseyTexture(opts.primary, opts.secondary, opts.textCol, opts.number);
-                const torsoMat = new THREE.MeshStandardMaterial({ map: jerseyTex, roughness: 0.55 });
+                const skinMat = getSharedLambert(opts.skin || '#f1c27d');
+                const hairMat = getSharedLambert(opts.hairColor || '#111827');
+                const shortsMat = getSharedLambert(opts.shorts || '#0f172a');
+                const bootMat = getSharedLambert(opts.bootColor || '#38bdf8');
+                const torsoMat = getSharedJerseyMaterial(opts.primary, opts.secondary, opts.textCol, opts.number);
 
-                const scaleW = (opts.build === 'strong' ? 1.12 : (opts.build === 'lean' ? 0.92 : 1.0)) * 1.24;
-                const scaleH = 1.24;
+                const scaleW = (opts.build === 'strong' ? 1.1 : (opts.build === 'lean' ? 0.93 : 1.0)) * 1.22;
+                const scaleH = 1.22;
+                root.scale.set(scaleW, scaleH, scaleW);
 
-                const hips = new THREE.Mesh(new THREE.BoxGeometry(0.68 * scaleW, 0.28 * scaleH, 0.42 * scaleW), shortsMat);
-                hips.position.y = 1.02 * scaleH;
+                const hips = new THREE.Mesh(SharedHumanGeo.hips, shortsMat);
+                hips.position.y = 1.02;
                 root.add(hips);
 
-                const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36 * scaleW, 0.32 * scaleW, 0.78 * scaleH, 16), torsoMat);
-                torso.position.y = 1.54 * scaleH;
+                const torso = new THREE.Mesh(SharedHumanGeo.torso, torsoMat);
+                torso.position.y = 1.54;
                 root.add(torso);
 
                 if (opts.hasBand) {
-                    const band = new THREE.Mesh(
-                        new THREE.TorusGeometry(0.15 * scaleW, 0.035, 8, 16),
-                        new THREE.MeshBasicMaterial({ color: '#facc15' })
-                    );
-                    band.rotation.x = Math.PI / 2;
-                    band.position.set(-0.43 * scaleW, 1.66 * scaleH, 0);
+                    const band = new THREE.Mesh(SharedHumanGeo.band, BandGoldMat);
+                    band.position.set(-0.43, 1.66, 0);
                     root.add(band);
                 }
 
-                const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13 * scaleW, 0.15 * scaleW, 0.18 * scaleH, 12), skinMat);
-                neck.position.y = 2.01 * scaleH;
+                const neck = new THREE.Mesh(SharedHumanGeo.neck, skinMat);
+                neck.position.y = 2.01;
                 root.add(neck);
 
                 // DOIRA / SHAR BOSH
                 const headGroup = new THREE.Group();
-                headGroup.position.y = 2.34 * scaleH;
+                headGroup.position.y = 2.34;
 
-                const headSphere = new THREE.Mesh(new THREE.SphereGeometry(0.29 * scaleW, 22, 22), skinMat);
+                const headSphere = new THREE.Mesh(SharedHumanGeo.head, skinMat);
                 headGroup.add(headSphere);
 
-                const eyeMat = new THREE.MeshBasicMaterial({ color: '#0f172a' });
-                const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), eyeMat);
-                leftEye.position.set(-0.095 * scaleW, 0.03 * scaleH, -0.26 * scaleW);
-                const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), eyeMat);
-                rightEye.position.set(0.095 * scaleW, 0.03 * scaleH, -0.26 * scaleW);
+                const leftEye = new THREE.Mesh(SharedHumanGeo.eye, EyeBlackMat);
+                leftEye.position.set(-0.095, 0.03, -0.26);
+                const rightEye = new THREE.Mesh(SharedHumanGeo.eye, EyeBlackMat);
+                rightEye.position.set(0.095, 0.03, -0.26);
                 headGroup.add(leftEye, rightEye);
 
                 if (opts.hasVisor) {
-                    const visor = new THREE.Mesh(
-                        new THREE.BoxGeometry(0.4 * scaleW, 0.09, 0.11),
-                        new THREE.MeshBasicMaterial({ color: '#f43f5e' })
-                    );
-                    visor.position.set(0, 0.04 * scaleH, -0.25 * scaleW);
+                    const visor = new THREE.Mesh(SharedHumanGeo.visor, VisorRedMat);
+                    visor.position.set(0, 0.04, -0.25);
                     headGroup.add(visor);
                 }
 
-                const hs = opts.hairStyle || 'short';
-                if (hs === 'curly') {
-                    for (let i = 0; i < 14; i++) {
-                        const phi = (i / 14) * Math.PI * 2;
-                        const curl = new THREE.Mesh(new THREE.SphereGeometry(0.105 * scaleW, 10, 10), hairMat);
-                        curl.position.set(Math.cos(phi) * 0.24 * scaleW, (0.12 + (i % 2) * 0.08) * scaleH, Math.sin(phi) * 0.24 * scaleW);
-                        headGroup.add(curl);
-                    }
-                } else if (hs === 'mohawk') {
-                    const crest = new THREE.Mesh(new THREE.BoxGeometry(0.1 * scaleW, 0.24 * scaleH, 0.36 * scaleW), hairMat);
-                    crest.position.set(0, 0.3 * scaleH, 0);
+                if (opts.hairStyle === 'mohawk') {
+                    const crest = new THREE.Mesh(SharedHumanGeo.mohawk, hairMat);
+                    crest.position.set(0, 0.3, 0);
                     headGroup.add(crest);
                 } else {
-                    const hairCap = new THREE.Mesh(
-                        new THREE.SphereGeometry(0.305 * scaleW, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.56),
-                        hairMat
-                    );
+                    const hairCap = new THREE.Mesh(SharedHumanGeo.hairCap, hairMat);
                     hairCap.rotation.x = 0.22;
                     headGroup.add(hairCap);
                 }
@@ -1733,20 +1558,14 @@
 
                 function makeArm(side) {
                     const shoulder = new THREE.Group();
-                    shoulder.position.set(side * 0.45 * scaleW, 1.84 * scaleH, 0);
-
-                    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * scaleW, 0.11 * scaleW, 0.26 * scaleH, 10), torsoMat);
-                    sleeve.position.y = -0.13 * scaleH;
-                    shoulder.add(sleeve);
-
-                    const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.095 * scaleW, 0.08 * scaleW, 0.44 * scaleH, 10), skinMat);
-                    forearm.position.y = -0.45 * scaleH;
-                    shoulder.add(forearm);
-
-                    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085 * scaleW, 10, 10), skinMat);
-                    hand.position.y = -0.68 * scaleH;
-                    shoulder.add(hand);
-
+                    shoulder.position.set(side * 0.45, 1.84, 0);
+                    const sleeve = new THREE.Mesh(SharedHumanGeo.sleeve, torsoMat);
+                    sleeve.position.y = -0.13;
+                    const forearm = new THREE.Mesh(SharedHumanGeo.forearm, skinMat);
+                    forearm.position.y = -0.45;
+                    const hand = new THREE.Mesh(SharedHumanGeo.hand, skinMat);
+                    hand.position.y = -0.68;
+                    shoulder.add(sleeve, forearm, hand);
                     return shoulder;
                 }
 
@@ -1756,20 +1575,14 @@
 
                 function makeLeg(side) {
                     const hip = new THREE.Group();
-                    hip.position.set(side * 0.19 * scaleW, 0.94 * scaleH, 0);
-
-                    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.14 * scaleW, 0.115 * scaleW, 0.44 * scaleH, 12), shortsMat);
-                    thigh.position.y = -0.22 * scaleH;
-                    hip.add(thigh);
-
-                    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * scaleW, 0.09 * scaleW, 0.42 * scaleH, 12), skinMat);
-                    shin.position.y = -0.62 * scaleH;
-                    hip.add(shin);
-
-                    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.22 * scaleW, 0.15 * scaleH, 0.38 * scaleW), bootMat);
-                    boot.position.set(0, -0.86 * scaleH, -0.05);
-                    hip.add(boot);
-
+                    hip.position.set(side * 0.19, 0.94, 0);
+                    const thigh = new THREE.Mesh(SharedHumanGeo.thigh, shortsMat);
+                    thigh.position.y = -0.22;
+                    const shin = new THREE.Mesh(SharedHumanGeo.shin, skinMat);
+                    shin.position.y = -0.62;
+                    const boot = new THREE.Mesh(SharedHumanGeo.boot, bootMat);
+                    boot.position.set(0, -0.86, -0.05);
+                    hip.add(thigh, shin, boot);
                     return hip;
                 }
 
@@ -1777,18 +1590,11 @@
                 const rightLeg = makeLeg(1);
                 root.add(leftLeg, rightLeg);
 
-                root.traverse((child) => {
-                    if (child.isMesh) {
-                        child.castShadow = false;
-                        child.receiveShadow = false;
-                    }
-                });
-
-                return { root, leftArm, rightArm, leftLeg, rightLeg, headGroup };
+                return { root, leftArm, rightArm, leftLeg, rightLeg };
             }
 
             // =========================================================================
-            // 5. O'YIN QOIDALARI: AYLANMASDAN CHIZMA BO'YLAB TRAYEKTORIYA, TO'XTASH VA AUT
+            // 5. TO'LIQ 11v11 TARKIB (22 FUTBOLCHI), AYLANMASDAN CHIZMA BO'YLAB TRAYEKTORIYA VA AUT
             // =========================================================================
             const START_SCORE_PRESETS = [
                 { home: 0, away: 0 },
@@ -1805,7 +1611,6 @@
                 const preset = START_SCORE_PRESETS[(s - 1) % START_SCORE_PRESETS.length];
                 const opponentClub = ALL_CLUBS[(s * 3) % ALL_CLUBS.length];
                 const starA = REAL_WORLD_PLAYERS[(s - 1) % REAL_WORLD_PLAYERS.length];
-                const starB = REAL_WORLD_PLAYERS[(s + 2) % REAL_WORLD_PLAYERS.length];
                 const neededGoals = Math.min(4, 1 + Math.floor((s - 1) / 4));
                 const shotLimit = Math.max(6, neededGoals + 4);
                 const keeperSpd = Math.min(0.24, 0.075 + (s % 25) * 0.005 + Math.min(0.06, s * 0.0001));
@@ -1815,7 +1620,7 @@
                     season,
                     opponentName: opponentClub.name,
                     opponentKit: opponentClub,
-                    starPlayers: [starA, starB],
+                    leadStar: starA,
                     startHome: preset.home,
                     startAway: preset.away,
                     neededGoals,
@@ -1834,7 +1639,7 @@
                 ballInPlay: false,
                 passingToMateIndex: -1,
                 trappedByMateIndex: -1,
-                lastTouchSide: 'user', // 'user' yoki 'opponent' — aut (yon chiziq) qoidasi uchun
+                lastTouchSide: 'user',
                 animTick: 0
             };
 
@@ -1845,47 +1650,37 @@
                 vx: 0,
                 vy: 0,
                 vz: 0,
-                pathQueue: [], // Aylanmasdan faqat chizma bo'ylab yuradigan 3D nuqtalar zanjiri
+                pathQueue: [],
                 settleCount: 0
             };
 
-            const keeperState = {
-                x: 0,
-                z: PITCH.goalZ + 0.8,
-                vx: 0.09,
-                stride: 0,
-                model: null
-            };
+            // Raqib darvozabon (Z = -54.2) va Sizning darvozaboningiz (Z = +54.2)
+            const keeperState = { x: 0, z: PITCH.goalZ + 0.8, vx: 0.09, stride: 0, model: null };
+            const homeKeeperState = { x: 0, z: PITCH.homeGoalZ - 0.8, stride: 0, model: null };
 
-            const mainPlayerState = {
-                x: 0,
-                z: 29.1,
-                stride: 0,
-                kickAnim: 0,
-                celebrateAnim: 0,
-                model: null
-            };
+            // Sizning asosiy qahramoningiz (1-o'yinchi)
+            const mainPlayerState = { x: 0, z: 29.1, stride: 0, kickAnim: 0, celebrateAnim: 0, model: null };
 
+            // Sizning 9 nafar maydon jamoadoshingiz (+1 siz +1 darvozabon = JAMI 11 FUTBOLCHI)
             let teammatesList = [];
+            // Raqibning 10 nafar maydon futbolchisi (+1 raqib darvozabon = JAMI 11 FUTBOLCHI)
             let opponentsList = [];
 
             const drawOverlay = document.getElementById('draw-overlay-canvas');
             const dCtx = drawOverlay.getContext('2d');
-            const drawPath = {
-                drawing: false,
-                pointerId: null,
-                points: []
-            };
+            const drawPath = { drawing: false, pointerId: null, points: [] };
 
             function clearDynamic3DModels() {
                 if (mainPlayerState.model) scene.remove(mainPlayerState.model.root);
                 if (keeperState.model) scene.remove(keeperState.model.root);
-                teammatesList.forEach((m) => { if (m.model) scene.remove(m.model.root); });
-                opponentsList.forEach((o) => { if (o.model) scene.remove(o.model.root); });
+                if (homeKeeperState.model) scene.remove(homeKeeperState.model.root);
+                for (let i = 0; i < teammatesList.length; i++) scene.remove(teammatesList[i].model.root);
+                for (let i = 0; i < opponentsList.length; i++) scene.remove(opponentsList[i].model.root);
                 teammatesList = [];
                 opponentsList = [];
             }
 
+            // 11v11 (22 futbolchi) tarkibni yaratish
             function rebuild3DActors() {
                 clearDynamic3DModels();
 
@@ -1893,8 +1688,8 @@
                 const ch = getCharObj();
                 const boot = getBootObj();
                 const oppKit = match.stageConfig.opponentKit;
-                const stars = match.stageConfig.starPlayers || REAL_WORLD_PLAYERS.slice(0, 2);
 
+                // 1. Sizning qahramoningiz (Hujumchi #jerseyNumber)
                 mainPlayerState.model = create3DHumanModel({
                     skin: ch.skin,
                     hairStyle: career.hairStyle,
@@ -1910,67 +1705,85 @@
                 });
                 scene.add(mainPlayerState.model.root);
 
-                keeperState.model = create3DHumanModel({
-                    skin: '#fde68a',
-                    hairColor: '#1e293b',
-                    bootColor: '#facc15',
-                    primary: '#f59e0b',
-                    secondary: '#0f172a',
-                    textCol: '#0f172a',
-                    number: 1
+                // 2. Sizning darvozaboningiz (#1) -> jami sizda 11 futbolchi
+                homeKeeperState.model = create3DHumanModel({
+                    skin: '#f1c27d', hairColor: '#1e293b', bootColor: '#4ade80',
+                    primary: '#16a34a', secondary: '#052e16', textCol: '#ffffff', number: 1
                 });
-                scene.add(keeperState.model.root);
+                scene.add(homeKeeperState.model.root);
 
-                const mateConfigs = [
-                    { x: -14.0, z: 10.0, num: 8, skin: '#f1c27d', hair: '#334155', boot: '#38bdf8' },
-                    { x: 14.0, z: 7.5, num: 11, skin: '#e0ac69', hair: '#0f172a', boot: '#facc15' }
+                // 3. Sizning 9 nafar maydon jamoadoshingiz (4-3-3 taktik joylashuv)
+                const homeFormation = [
+                    { x: -16.0, z: 12.0, num: 7, skin: '#f1c27d', hair: '#1e1b4b', boot: '#38bdf8' },
+                    { x: 16.0, z: 12.0, num: 11, skin: '#e0ac69', hair: '#0f172a', boot: '#facc15' },
+                    { x: -11.0, z: 22.0, num: 8, skin: '#c68642', hair: '#334155', boot: '#38bdf8' },
+                    { x: 11.0, z: 22.0, num: 14, skin: '#ffdbac', hair: '#78350f', boot: '#4ade80' },
+                    { x: 0.0, z: 36.0, num: 6, skin: '#8d5524', hair: '#111827', boot: '#f43f5e' },
+                    { x: -24.0, z: 42.0, num: 3, skin: '#f1c27d', hair: '#1e293b', boot: '#38bdf8' },
+                    { x: -8.5, z: 44.0, num: 4, skin: '#c68642', hair: '#0f172a', boot: '#facc15' },
+                    { x: 8.5, z: 44.0, num: 5, skin: '#ffdbac', hair: '#92400e', boot: '#38bdf8' },
+                    { x: 24.0, z: 42.0, num: 2, skin: '#e0ac69', hair: '#111827', boot: '#4ade80' }
                 ];
-                mateConfigs.forEach((mc) => {
+
+                for (let i = 0; i < homeFormation.length; i++) {
+                    const mc = homeFormation[i];
                     const mModel = create3DHumanModel({
-                        skin: mc.skin,
-                        hairColor: mc.hair,
-                        bootColor: mc.boot,
-                        primary: kit.primary,
-                        secondary: kit.secondary,
-                        textCol: kit.text,
-                        number: mc.num
+                        skin: mc.skin, hairColor: mc.hair, bootColor: mc.boot,
+                        primary: kit.primary, secondary: kit.secondary, textCol: kit.text, number: mc.num
                     });
                     scene.add(mModel.root);
                     teammatesList.push({
-                        x: mc.x,
-                        z: mc.z,
-                        stride: 0,
-                        kickAnim: 0,
-                        model: mModel
+                        homeX: mc.x, homeZ: mc.z,
+                        x: mc.x, z: mc.z,
+                        stride: 0, kickAnim: 0, model: mModel
                     });
-                });
+                }
 
-                const oppSlots = [
-                    { x: -9.5, z: -16.0, boot: '#f87171', star: stars[0] },
-                    { x: 9.5, z: -13.5, boot: '#fb923c', star: stars[1] }
+                // 4. Raqib darvozabon (#1)
+                keeperState.model = create3DHumanModel({
+                    skin: '#fde68a', hairColor: '#1e293b', bootColor: '#facc15',
+                    primary: '#f59e0b', secondary: '#0f172a', textCol: '#0f172a', number: 1
+                });
+                scene.add(keeperState.model.root);
+
+                // 5. Raqibning 10 nafar maydon futbolchisi (Haaland, Messi, Mbappe, Bellingham va b. -> jami 11 futbolchi)
+                const oppFormation = [
+                    { x: -9.5, z: -15.0 },
+                    { x: 9.5, z: -14.0 },
+                    { x: -21.0, z: -22.0 },
+                    { x: 0.0, z: -24.0 },
+                    { x: 21.0, z: -22.0 },
+                    { x: -12.0, z: -34.0 },
+                    { x: 12.0, z: -34.0 },
+                    { x: -23.0, z: -43.0 },
+                    { x: 0.0, z: -44.0 },
+                    { x: 23.0, z: -43.0 }
                 ];
-                oppSlots.forEach((slot) => {
-                    const st = slot.star || REAL_WORLD_PLAYERS[0];
+
+                const offset = (match.stageConfig.stage - 1) % REAL_WORLD_PLAYERS.length;
+                for (let j = 0; j < oppFormation.length; j++) {
+                    const slot = oppFormation[j];
+                    const star = REAL_WORLD_PLAYERS[(offset + j) % REAL_WORLD_PLAYERS.length];
                     const oModel = create3DHumanModel({
-                        skin: st.skin,
-                        hairStyle: st.hairStyle,
-                        hairColor: st.hairColor,
-                        build: st.build,
-                        bootColor: slot.boot,
+                        skin: star.skin,
+                        hairStyle: star.hairStyle,
+                        hairColor: star.hairColor,
+                        build: star.build,
+                        bootColor: j % 2 === 0 ? '#f87171' : '#fb923c',
                         primary: oppKit.primary || '#dc2626',
                         secondary: oppKit.secondary || '#ffffff',
                         textCol: oppKit.text || '#ffffff',
-                        number: st.number || 9
+                        number: star.number
                     });
                     scene.add(oModel.root);
                     opponentsList.push({
-                        x: slot.x,
-                        z: slot.z,
-                        name: st.name,
+                        homeX: slot.x, homeZ: slot.z,
+                        x: slot.x, z: slot.z,
+                        name: star.name,
                         stride: 0,
                         model: oModel
                     });
-                });
+                }
             }
 
             function initStageEntities(stageNum) {
@@ -2000,6 +1813,9 @@
                 keeperState.z = PITCH.goalZ + 0.8;
                 keeperState.vx = cfg.keeperSpd;
 
+                homeKeeperState.x = 0;
+                homeKeeperState.z = PITCH.homeGoalZ - 0.8;
+
                 mainPlayerState.x = 0;
                 mainPlayerState.z = 29.1;
                 mainPlayerState.kickAnim = 0;
@@ -2007,7 +1823,7 @@
 
                 const env = getSeasonEnv(cfg.season);
                 scene.background = new THREE.Color(env.fog);
-                scene.fog = new THREE.FogExp2(env.fog, 0.0058);
+                scene.fog = new THREE.FogExp2(env.fog, 0.0052);
 
                 rebuild3DActors();
                 syncHudAndBanner();
@@ -2041,23 +1857,23 @@
                 toastMsg.style.background = bg;
                 toastMsg.classList.add('visible');
                 clearTimeout(showToast._t);
-                showToast._t = setTimeout(() => toastMsg.classList.remove('visible'), 1700);
+                showToast._t = setTimeout(() => toastMsg.classList.remove('visible'), 1600);
             }
 
             function syncHudAndBanner() {
                 const kit = getActiveKit();
                 const cfg = match.stageConfig;
                 const sardon = getSardonRank();
-                const leadStar = (cfg.starPlayers && cfg.starPlayers[0]) ? cfg.starPlayers[0].name : 'Erling Haaland';
+                const leadStar = cfg.leadStar ? cfg.leadStar.name : 'Erling Haaland';
 
-                hudClubs.textContent = `${kit.name} (#${career.jerseyNumber}) vs ${cfg.opponentName} (${leadStar})`;
+                hudClubs.textContent = `${kit.name} (11) vs ${cfg.opponentName} (11 • ${leadStar})`;
                 hudCareerSub.textContent = `${cfg.season}-Mavsum • ${cfg.stage}/1000-Bosqich • Sardon: ${sardon}`;
                 hudScoreCenter.textContent = `${match.homeScore} - ${match.awayScore}`;
                 hudTargetSub.textContent = `Vazifa: ${match.goalsScoredInStage}/${cfg.neededGoals} gol • Zarba: ${match.shotsTaken}/${cfg.shotLimit}`;
 
                 if (!match.started && career.characterId) {
                     prePlayBar.classList.remove('hidden');
-                    prePlayTitle.textContent = `${cfg.stage}-BOSQICH • ${cfg.season}-MAVSUM`;
+                    prePlayTitle.textContent = `${cfg.stage}-BOSQICH • 11v11 (${cfg.season}-MAVSUM)`;
                     prePlayDesc.textContent = `Hisob ${cfg.startHome}-${cfg.startAway} • Raqibda ${leadStar}. Boshlash uchun "Play" bosing.`;
                 } else {
                     prePlayBar.classList.add('hidden');
@@ -2075,9 +1891,7 @@
                 modalTag.textContent = config.tag || 'BECO SOCCER 3D';
                 modalHeading.textContent = config.title || '';
                 modalBodyText.textContent = config.desc || '';
-                if (config.section) {
-                    document.getElementById(config.section).classList.remove('hidden');
-                }
+                if (config.section) document.getElementById(config.section).classList.remove('hidden');
                 modalBtnPrimary.textContent = config.primaryLabel || 'Davom etish';
                 modalBtnPrimary.onclick = config.onPrimary || closeModal;
 
@@ -2097,7 +1911,7 @@
             }
 
             // =========================================================================
-            // 7. "PAS" / "Q", AYLANMASDAN CHIZMA BO'YLAB TRAYEKTORIYA, TO'XTASH VA AUT QOIDASI
+            // 7. "PAS" / "Q", AYLANMASDAN CHIZMA BO'YLAB TRAYEKTORIYA VA AUT QOIDASI
             // =========================================================================
             function triggerPassButton() {
                 if (!career.characterId) return;
@@ -2107,14 +1921,19 @@
                 }
                 if (match.ballInPlay || !teammatesList.length) return;
 
+                // Oldingi qulay jamoadoshni tanlash (10 maydon o'yinchisidan biri)
                 let bestIdx = 0;
-                let bestDist = Infinity;
+                let bestScore = Infinity;
                 for (let i = 0; i < teammatesList.length; i++) {
                     if (i === match.trappedByMateIndex) continue;
                     const m = teammatesList[i];
-                    const d = Math.hypot(m.x - ballState.x, m.z - ballState.z);
-                    if (d < bestDist) {
-                        bestDist = d;
+                    const dx = m.x - ballState.x;
+                    const dz = m.z - ballState.z;
+                    const d = Math.hypot(dx, dz);
+                    const forwardBonus = m.z < ballState.z ? -8 : 6;
+                    const sc = d + forwardBonus;
+                    if (d > 2.5 && sc < bestScore) {
+                        bestScore = sc;
                         bestIdx = i;
                     }
                 }
@@ -2123,7 +1942,7 @@
                 const dx = targetMate.x - ballState.x;
                 const dz = targetMate.z - ballState.z;
                 const len = Math.max(0.01, Math.hypot(dx, dz));
-                const passSpeed = Math.min(0.68, Math.max(0.36, len * 0.026));
+                const passSpeed = Math.min(0.75, Math.max(0.42, len * 0.028));
 
                 if (match.trappedByMateIndex >= 0 && teammatesList[match.trappedByMateIndex]) {
                     teammatesList[match.trappedByMateIndex].kickAnim = 14;
@@ -2134,7 +1953,7 @@
                 match.lastTouchSide = 'user';
                 ballState.vx = (dx / len) * passSpeed;
                 ballState.vz = (dz / len) * passSpeed;
-                ballState.vy = 0.06;
+                ballState.vy = 0.05;
                 ballState.pathQueue = [];
                 ballState.settleCount = 0;
 
@@ -2149,40 +1968,36 @@
                 syncHudAndBanner();
             }
 
-            // Chizilgan ekrandagi nuqtalarni 3D maydon koordinatalariga (aylanmasdan, faqat chizma bo'ylab) o'tkazish
+            // Aylanmasdan / egri burilmasdan, FAQAT chizma bo'ylab yuradigan nuqtalar zanjiri
             function buildPathWaypointsFromDrawing(pts) {
-                if (!pts || pts.length < 2) return [];
-                const w = Math.max(1, window.innerWidth);
-                const h = Math.max(1, window.innerHeight);
-
+                if (!pts || pts.length < 2) return null;
                 const first = pts[0];
                 const last = pts[pts.length - 1];
                 let totalLen = 0;
                 for (let i = 1; i < pts.length; i++) {
                     totalLen += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
                 }
+                if (totalLen < 8) return null;
 
-                const power = Math.min(1, Math.max(0.25, totalLen / 260));
-                const worldScale = 0.095 + power * 0.085;
-
-                // Kamera burilishiga mos bazaviy o'qlar (spin/burilish YO'Q)
+                const power = Math.min(1, Math.max(0.25, totalLen / 250));
+                const worldScale = 0.1 + power * 0.09;
                 const cosY = Math.cos(fieldCamCtrl.yaw);
                 const sinY = Math.sin(fieldCamCtrl.yaw);
 
                 const sampled = [];
-                const targetCount = Math.min(28, Math.max(6, Math.floor(totalLen / 18)));
+                const targetCount = Math.min(26, Math.max(6, Math.floor(totalLen / 18)));
                 for (let k = 1; k <= targetCount; k++) {
                     const idx = Math.min(pts.length - 1, Math.floor((k / targetCount) * (pts.length - 1)));
                     const p = pts[idx];
                     const sx = (p.x - first.x) * worldScale;
                     const sy = (p.y - first.y) * worldScale;
-
-                    const wx = ballState.x + (sx * cosY + sy * sinY);
-                    const wz = ballState.z + (sy * cosY - sx * sinY);
-                    sampled.push({ x: wx, z: wz });
+                    sampled.push({
+                        x: ballState.x + (sx * cosY + sy * sinY),
+                        z: ballState.z + (sy * cosY - sx * sinY)
+                    });
                 }
 
-                // Chizma tugagach ham shu oxirgi chizma yo'nalishida to'g'ri davom etishi uchun oxirgi nuqtani qo'shamiz
+                // Chizma tugagach ham aynan oxirgi chizma yo'nalishida to'g'ri davom etish
                 const endSx = (last.x - first.x) * worldScale;
                 const endSy = (last.y - first.y) * worldScale;
                 const endWx = ballState.x + (endSx * cosY + endSy * sinY);
@@ -2192,20 +2007,17 @@
                 const segDz = endWz - prevPt.z;
                 const segLen = Math.hypot(segDx, segDz) || 1;
                 sampled.push({
-                    x: endWx + (segDx / segLen) * 14,
-                    z: endWz + (segDz / segLen) * 14
+                    x: endWx + (segDx / segLen) * 16,
+                    z: endWz + (segDz / segLen) * 16
                 });
 
-                return { waypoints: sampled, speed: 0.76 + power * 0.58, power };
+                return { waypoints: sampled, speed: 0.78 + power * 0.6, power };
             }
 
             function launchFromDrawnPath() {
                 if (!match.started || match.ballInPlay) return;
-                const pts = drawPath.points;
-                if (!pts || pts.length < 2) return;
-
-                const built = buildPathWaypointsFromDrawing(pts);
-                if (!built.waypoints || !built.waypoints.length) return;
+                const built = buildPathWaypointsFromDrawing(drawPath.points);
+                if (!built || !built.waypoints.length) return;
 
                 if (match.trappedByMateIndex >= 0 && teammatesList[match.trappedByMateIndex]) {
                     teammatesList[match.trappedByMateIndex].kickAnim = 16;
@@ -2217,7 +2029,7 @@
                 match.lastTouchSide = 'user';
                 match.passingToMateIndex = -1;
                 ballState.pathQueue = built.waypoints;
-                ballState.vy = 0.08 + built.power * 0.12;
+                ballState.vy = 0.08 + built.power * 0.11;
                 ballState.settleCount = 0;
 
                 const firstWp = ballState.pathQueue[0];
@@ -2236,25 +2048,24 @@
             function move3DEntityToward(ent, tx, tz, maxSpd) {
                 const dx = tx - ent.x;
                 const dz = tz - ent.z;
-                const dist = Math.hypot(dx, dz);
-                if (dist > 0.35) {
-                    const spd = Math.min(maxSpd, dist * 0.085);
+                const distSq = dx * dx + dz * dz;
+                if (distSq > 0.16) {
+                    const dist = Math.sqrt(distSq);
+                    const spd = Math.min(maxSpd, dist * 0.08);
                     ent.x += (dx / dist) * spd;
                     ent.z += (dz / dist) * spd;
-                    ent.stride += 0.24;
-                    if (ent.model) {
-                        ent.model.root.rotation.y = Math.atan2(-dx, -dz);
-                    }
+                    ent.stride += 0.22;
+                    ent.model.root.rotation.y = Math.atan2(-dx, -dz);
                 }
             }
 
             function animate3DHumanLimbs(entity, kickAnim, celebrateAnim) {
-                if (!entity.model) return;
                 const m = entity.model;
+                if (!m) return;
                 m.root.position.set(entity.x, 0, entity.z);
 
-                const swing = Math.sin(entity.stride) * 0.58;
-                const kickAngle = kickAnim > 0 ? Math.sin((kickAnim / 16) * Math.PI) * 1.18 : 0;
+                const swing = Math.sin(entity.stride) * 0.56;
+                const kickAngle = kickAnim > 0 ? Math.sin((kickAnim / 16) * Math.PI) * 1.15 : 0;
 
                 m.leftLeg.rotation.x = swing;
                 m.rightLeg.rotation.x = -swing + kickAngle;
@@ -2262,16 +2073,14 @@
                 if (celebrateAnim > 0) {
                     m.leftArm.rotation.x = 2.7;
                     m.rightArm.rotation.x = 2.7;
-                    m.root.position.y = Math.abs(Math.sin(match.animTick * 0.25)) * 0.4;
+                    m.root.position.y = Math.abs(Math.sin(match.animTick * 0.25)) * 0.38;
                 } else {
-                    m.leftArm.rotation.x = -swing * 0.8;
-                    m.rightArm.rotation.x = swing * 0.8;
+                    m.leftArm.rotation.x = -swing * 0.78;
+                    m.rightArm.rotation.x = swing * 0.78;
                 }
             }
 
-            // Aut (yon chiziqdan chiqish) qoidasi:
-            // - Sizning jamoangiz chiqarsa -> o'yin tugaydi
-            // - Raqib (ular) chiqarsa -> o'yin tugamaydi, to'p chiqqan joydan siz boshlaysiz
+            // Aut (yon chiziq) qoidasi
             function handleTouchlineAut(exitX, exitZ) {
                 match.ballInPlay = false;
                 match.passingToMateIndex = -1;
@@ -2307,13 +2116,11 @@
 
                     mainPlayerState.x = clampedX;
                     mainPlayerState.z = Math.min(PITCH.halfL - 0.3, clampedZ + 1.1);
-                    if (mainPlayerState.model) {
-                        mainPlayerState.model.root.rotation.y = 0;
-                    }
+                    if (mainPlayerState.model) mainPlayerState.model.root.rotation.y = 0;
 
                     SoundFX.whistle();
                     showToast('RAQIB AUTGA CHIQARDI — SIZ BOSHLAYSIZ!', '#16a34a');
-                    drawnSummaryLabel.textContent = "Raqib autga chiqardi! To'p sizda — hamma to'xtab turibdi, chizing!";
+                    drawnSummaryLabel.textContent = "Raqib autga chiqardi! Barcha 22 futbolchi to'xtab turibdi — chizing!";
                     syncHudAndBanner();
                 }
             }
@@ -2337,22 +2144,17 @@
 
                 mainPlayerState.x = clampedX;
                 mainPlayerState.z = Math.min(PITCH.halfL - 0.3, clampedZ + 1.1);
-                if (mainPlayerState.model) {
-                    mainPlayerState.model.root.rotation.y = 0;
-                }
+                if (mainPlayerState.model) mainPlayerState.model.root.rotation.y = 0;
 
                 drawPath.points = [];
                 SoundFX.whistle();
                 showToast(`${labelText} — O‘SHA JOYDAN DAVOM ETADI!`, '#0284c7');
-                drawnSummaryLabel.textContent = `${labelText}: to'p sizda, hamma to'xtab turibdi — chizing!`;
+                drawnSummaryLabel.textContent = `${labelText}: barcha 22 futbolchi to'xtab turibdi — chizing!`;
                 syncHudAndBanner();
             }
 
             function updateCameraRig() {
-                const effectivePitch = career.cameraHigh
-                    ? Math.max(fieldCamCtrl.pitch, 1.08)
-                    : fieldCamCtrl.pitch;
-
+                const effectivePitch = career.cameraHigh ? Math.max(fieldCamCtrl.pitch, 1.08) : fieldCamCtrl.pitch;
                 const horizRadius = Math.cos(effectivePitch) * fieldCamCtrl.distance;
                 const vertHeight = Math.max(3.2, Math.sin(effectivePitch) * fieldCamCtrl.distance);
 
@@ -2372,33 +2174,36 @@
                 match.animTick += 1;
                 if (mainPlayerState.kickAnim > 0) mainPlayerState.kickAnim -= 1;
                 if (mainPlayerState.celebrateAnim > 0) mainPlayerState.celebrateAnim -= 1;
-
                 for (let i = 0; i < teammatesList.length; i++) {
                     if (teammatesList[i].kickAnim > 0) teammatesList[i].kickAnim -= 1;
                 }
 
-                // QAT'IY QOIDA: To'p sizda yoki pasni to'xtatgan jamoadoshda bo'lganda (!match.ballInPlay)
-                // jamoadoshlar ham, raqiblar ham, darvozabon ham QIMIRLAMAYDI, toki siz tepmaguningizcha!
+                // QAT'IY QOIDA: To'p sizda yoki jamoadoshda bo'lganda (!match.ballInPlay)
+                // BARCHA 22 FUTBOLCHI (11 sizniki + 11 raqib) qimirlamay turadi!
                 if (match.started && match.ballInPlay) {
                     move3DEntityToward(mainPlayerState, ballState.x, ballState.z + 1.25, 0.21);
 
+                    // 9 maydon jamoadoshi pozitsiyasi
                     for (let i = 0; i < teammatesList.length; i++) {
                         const t = teammatesList[i];
                         if (match.passingToMateIndex === i) {
-                            move3DEntityToward(t, ballState.x, ballState.z, 0.32);
+                            move3DEntityToward(t, ballState.x, ballState.z, 0.34);
                         } else {
-                            const offX = i === 0 ? -3.4 : 3.4;
-                            move3DEntityToward(t, ballState.x + offX, ballState.z + 0.8, 0.175);
+                            const tx = t.homeX * 0.55 + ballState.x * 0.45;
+                            const tz = Math.max(-46, Math.min(48, t.homeZ + (ballState.z - 22) * 0.42));
+                            move3DEntityToward(t, tx, tz, 0.16);
                         }
                     }
 
+                    // 10 raqib maydon futbolchisi pozitsiyasi
                     for (let j = 0; j < opponentsList.length; j++) {
                         const o = opponentsList[j];
-                        const oppOffX = j === 0 ? -2.1 : 2.1;
-                        move3DEntityToward(o, ballState.x + oppOffX, ballState.z - 1.1, 0.16);
+                        const ox = o.homeX * 0.6 + ballState.x * 0.4;
+                        const oz = Math.max(-50, Math.min(44, o.homeZ + (ballState.z - 10) * 0.35));
+                        move3DEntityToward(o, ox, oz, 0.155);
                     }
 
-                    // Darvozabon faqat to'p o'yinda bo'lganda harakatlanadi
+                    // Raqib darvozaboni
                     const minGX = -PITCH.goalHalfW + 1.1;
                     const maxGX = PITCH.goalHalfW - 1.1;
                     keeperState.x += keeperState.vx;
@@ -2419,14 +2224,14 @@
                     }
                 }
 
-                // To'p harakati (3D): AYLANMASDAN, FAQAT CHIZMA BO'YLAB
+                // To'p harakati: AYLANMASDAN FAQAT CHIZMA BO'YLAB
                 if (match.ballInPlay) {
-                    if (ballState.pathQueue && ballState.pathQueue.length > 0) {
+                    if (ballState.pathQueue.length > 0) {
                         const wp = ballState.pathQueue[0];
                         const toX = wp.x - ballState.x;
                         const toZ = wp.z - ballState.z;
                         const distToWp = Math.hypot(toX, toZ);
-                        const stepSpd = Math.max(0.45, Math.hypot(ballState.vx, ballState.vz) * 0.994);
+                        const stepSpd = Math.max(0.46, Math.hypot(ballState.vx, ballState.vz) * 0.994);
 
                         if (distToWp <= stepSpd) {
                             ballState.x = wp.x;
@@ -2450,22 +2255,18 @@
 
                     if (ballState.y <= PITCH.ballR) {
                         ballState.y = PITCH.ballR;
-                        if (ballState.vy < -0.05) {
-                            ballState.vy = -ballState.vy * 0.42;
-                        } else {
-                            ballState.vy = 0;
-                        }
+                        ballState.vy = ballState.vy < -0.05 ? -ballState.vy * 0.42 : 0;
                     }
 
                     ballMesh.rotation.x += ballState.vz * 1.1;
                     ballMesh.rotation.z -= ballState.vx * 1.1;
 
-                    // Pas berilganda: jamoadosh to'pni oyog'ida to'xtatadi va hamma qimirlamay chizishingizni kutadi
+                    // Jamoadosh pasni oyoqda to'xtatishi
                     if (match.passingToMateIndex >= 0 && teammatesList[match.passingToMateIndex]) {
                         const mate = teammatesList[match.passingToMateIndex];
-                        const distMate = Math.hypot(ballState.x - mate.x, ballState.z - (mate.z - 0.7));
+                        const dMateSq = (ballState.x - mate.x) ** 2 + (ballState.z - (mate.z - 0.7)) ** 2;
                         const spdNow = Math.hypot(ballState.vx, ballState.vz);
-                        if (distMate < 1.45 || spdNow < 0.07) {
+                        if (dMateSq < 2.2 || spdNow < 0.07) {
                             ballState.x = mate.x;
                             ballState.z = mate.z - 0.7;
                             ballState.y = PITCH.ballR;
@@ -2479,29 +2280,32 @@
                             match.lastTouchSide = 'user';
                             drawPath.points = [];
                             SoundFX.trap();
-                            showToast('TO‘P OYOQDA TO‘XTATILDI! HAMMA KUTMOQDA — CHIZING', '#0284c7');
-                            drawnSummaryLabel.textContent = "To'p jamoadoshda! Hamma to'xtab turibdi — zarba chizing.";
+                            showToast('TO‘P OYOQDA TO‘XTATILDI! BARCHA 22 FUTBOLCHI KUTMOQDA', '#0284c7');
+                            drawnSummaryLabel.textContent = "To'p jamoadoshda! Barcha 22 futbolchi to'xtab turibdi — zarba chizing.";
                             syncHudAndBanner();
                             return;
                         }
                     }
 
-                    // Raqiblar bilan to'qnashuv (oxirgi tegingan tomon: 'opponent')
-                    for (const opp of opponentsList) {
-                        const d = Math.hypot(ballState.x - opp.x, ballState.z - opp.z);
-                        if (d < 1.15 && ballState.y < 2.6) {
+                    // 10 raqib maydon futbolchisi bilan to'qnashuv
+                    for (let j = 0; j < opponentsList.length; j++) {
+                        const opp = opponentsList[j];
+                        const dx = ballState.x - opp.x;
+                        const dz = ballState.z - opp.z;
+                        const dSq = dx * dx + dz * dz;
+                        if (dSq < 1.32 && ballState.y < 2.6) {
+                            const d = Math.sqrt(dSq) || 1;
                             match.lastTouchSide = 'opponent';
                             ballState.pathQueue = [];
-                            const nx = (ballState.x - opp.x) / (d || 1);
-                            const nz = (ballState.z - opp.z) / (d || 1);
-                            ballState.vx = nx * 0.36;
-                            ballState.vz = Math.max(0.18, nz * 0.36);
+                            ballState.vx = (dx / d) * 0.36;
+                            ballState.vz = Math.max(0.18, (dz / d) * 0.36);
                             SoundFX.hit();
-                            showToast(`${opp.name || 'RAQIB'} TEGDI!`, '#dc2626');
+                            showToast(`${opp.name} TEGDI!`, '#dc2626');
+                            break;
                         }
                     }
 
-                    // Darvozabon seyvi (oxirgi tegingan tomon: 'opponent')
+                    // Raqib darvozaboni seyvi
                     if (ballState.vz < 0 && Math.abs(ballState.z - keeperState.z) < 0.9) {
                         if (Math.abs(ballState.x - keeperState.x) < 1.35 && ballState.y < 2.8) {
                             match.lastTouchSide = 'opponent';
@@ -2513,18 +2317,17 @@
                         }
                     }
 
-                    // 3D GOL tekshiruvi
-                    const insideGoalX = Math.abs(ballState.x) < PITCH.goalHalfW - 0.3;
-                    const insideGoalZ = ballState.z <= PITCH.goalZ && ballState.z >= PITCH.goalZ - 2.8;
-                    const insideGoalY = ballState.y <= PITCH.goalH;
-                    if (insideGoalX && insideGoalZ && insideGoalY && ballState.vz < 0) {
+                    // GOL tekshiruvi
+                    if (
+                        Math.abs(ballState.x) < PITCH.goalHalfW - 0.3 &&
+                        ballState.z <= PITCH.goalZ && ballState.z >= PITCH.goalZ - 2.8 &&
+                        ballState.y <= PITCH.goalH && ballState.vz < 0
+                    ) {
                         onGoalScored();
                         return;
                     }
 
-                    // YON CHIZIQ (AUT) TEKSHIRUVI:
-                    // - Sizning jamoangiz chiqarsa -> o'yin tugaydi
-                    // - Raqib (ular) chiqarsa -> o'yin tugamaydi, to'p chiqqan joydan siz boshlaysiz
+                    // YON CHIZIQ (AUT) QOIDASI
                     if (ballState.x < -PITCH.halfW || ballState.x > PITCH.halfW) {
                         handleTouchlineAut(ballState.x, ballState.z);
                         return;
@@ -2541,21 +2344,20 @@
                         return;
                     }
 
-                    const spd = Math.hypot(ballState.vx, ballState.vz);
-                    if (spd < 0.04) {
+                    const spdSq = ballState.vx * ballState.vx + ballState.vz * ballState.vz;
+                    if (spdSq < 0.0016) {
                         ballState.settleCount += 1;
-                        if (ballState.settleCount > 18) {
-                            onShotEnded();
-                        }
+                        if (ballState.settleCount > 18) onShotEnded();
                     }
                 }
 
-                // 3D modellarni sinxronlash
+                // 22 futbolchi va to'p pozitsiyasini yangilash
                 ballMesh.position.set(ballState.x, ballState.y, ballState.z);
                 animate3DHumanLimbs(mainPlayerState, mainPlayerState.kickAnim, mainPlayerState.celebrateAnim);
                 animate3DHumanLimbs(keeperState, 0, 0);
-                teammatesList.forEach((t) => animate3DHumanLimbs(t, t.kickAnim, 0));
-                opponentsList.forEach((o) => animate3DHumanLimbs(o, 0, 0));
+                animate3DHumanLimbs(homeKeeperState, 0, 0);
+                for (let i = 0; i < teammatesList.length; i++) animate3DHumanLimbs(teammatesList[i], teammatesList[i].kickAnim, 0);
+                for (let j = 0; j < opponentsList.length; j++) animate3DHumanLimbs(opponentsList[j], 0, 0);
 
                 updateCameraRig();
             }
@@ -2587,7 +2389,7 @@
                     } else {
                         resetBallForNextKick();
                     }
-                }, 760);
+                }, 740);
             }
 
             function onShotEnded() {
@@ -2603,7 +2405,7 @@
                     mainPlayerState.x = ballState.x;
                     mainPlayerState.z = Math.min(PITCH.halfL - 0.3, ballState.z + 1.1);
                     drawPath.points = [];
-                    drawnSummaryLabel.textContent = "To'p sizda — hamma to'xtab turibdi, chiziq chizing!";
+                    drawnSummaryLabel.textContent = "To'p sizda — barcha 22 futbolchi to'xtab turibdi, chiziq chizing!";
                     syncHudAndBanner();
                 }
             }
@@ -2621,7 +2423,7 @@
                 mainPlayerState.z = 29.1;
                 match.lastTouchSide = 'user';
                 drawPath.points = [];
-                drawnSummaryLabel.textContent = "To'p sizda — hamma to'xtab turibdi, chiziq chizing!";
+                drawnSummaryLabel.textContent = "To'p sizda — barcha 22 futbolchi to'xtab turibdi, chiziq chizing!";
                 syncHudAndBanner();
             }
 
@@ -2654,21 +2456,14 @@
                 career.wonStages[stg] = true;
                 const droppedDesc = dropPartForStage(stg);
 
-                if (stg < TOTAL_STAGES && career.unlockedMaxStage < stg + 1) {
-                    career.unlockedMaxStage = stg + 1;
-                }
-                if (stg < TOTAL_STAGES) {
-                    career.currentStage = stg + 1;
-                }
+                if (stg < TOTAL_STAGES && career.unlockedMaxStage < stg + 1) career.unlockedMaxStage = stg + 1;
+                if (stg < TOTAL_STAGES) career.currentStage = stg + 1;
                 persistState();
                 syncHudAndBanner();
 
                 let all13Won = true;
                 for (let k = bounds.start; k <= bounds.end; k++) {
-                    if (!career.wonStages[k]) {
-                        all13Won = false;
-                        break;
-                    }
+                    if (!career.wonStages[k]) { all13Won = false; break; }
                 }
 
                 if (all13Won) {
@@ -2692,7 +2487,7 @@
             }
 
             // =========================================================================
-            // 8. PROFIL MENYUSI (CHAPDA TO'LIQ ODAM TANASI, O'NGDA TO'RTBURCHAK RASMLAR)
+            // 8. PROFIL MENYUSI
             // =========================================================================
             let activeProfileCat = 'kiyim';
 
@@ -2719,15 +2514,10 @@
                 document.getElementById('prof-gear-caption').textContent = `${hairObj.name} • ${boot.name}`;
 
                 renderFullBody2D(prevCanvas, {
-                    skin: ch.skin,
-                    build: ch.build,
-                    primary: kit.primary,
-                    secondary: kit.secondary,
-                    textCol: kit.text,
-                    number: career.jerseyNumber,
-                    bootColor: boot.color,
-                    hairStyle: career.hairStyle,
-                    hairColor: career.hairColor,
+                    skin: ch.skin, build: ch.build,
+                    primary: kit.primary, secondary: kit.secondary, textCol: kit.text,
+                    number: career.jerseyNumber, bootColor: boot.color,
+                    hairStyle: career.hairStyle, hairColor: career.hairColor,
                     hasBand: Boolean(career.equippedAccessories.captain_band),
                     hasGloves: Boolean(career.equippedAccessories.golden_gloves),
                     hasVisor: Boolean(career.equippedAccessories.pro_visor),
@@ -2791,12 +2581,8 @@
 
                         card.addEventListener('click', () => {
                             if (k.locked) return;
-                            if (k.isNational) {
-                                career.useNationalKit = true;
-                            } else {
-                                career.useNationalKit = false;
-                                career.clubId = k.id;
-                            }
+                            if (k.isNational) career.useNationalKit = true;
+                            else { career.useNationalKit = false; career.clubId = k.id; }
                             persistState();
                             rebuild3DActors();
                             syncHudAndBanner();
@@ -2810,19 +2596,14 @@
                     topInputWrap.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10 text-xs';
                     topInputWrap.innerHTML = `<span class="font-bold text-slate-200">Forma raqamini kiriting (1–99):</span>`;
                     const numIn = document.createElement('input');
-                    numIn.type = 'number';
-                    numIn.min = '1';
-                    numIn.max = '99';
+                    numIn.type = 'number'; numIn.min = '1'; numIn.max = '99';
                     numIn.value = String(career.jerseyNumber);
                     numIn.className = 'w-16 px-2 py-1 rounded-lg bg-slate-900 border border-white/20 text-xs font-black text-white text-center';
                     numIn.addEventListener('change', () => {
                         career.jerseyNumber = Math.max(1, Math.min(99, parseInt(numIn.value, 10) || 10));
                         numIn.value = String(career.jerseyNumber);
-                        persistState();
-                        rebuild3DActors();
-                        syncHudAndBanner();
-                        updateProfileLeftCharacterPreview();
-                        renderProfileCategoryContent();
+                        persistState(); rebuild3DActors(); syncHudAndBanner();
+                        updateProfileLeftCharacterPreview(); renderProfileCategoryContent();
                     });
                     topInputWrap.appendChild(numIn);
                     subBarEl.appendChild(topInputWrap);
@@ -2843,11 +2624,8 @@
 
                         card.addEventListener('click', () => {
                             career.jerseyNumber = n;
-                            persistState();
-                            rebuild3DActors();
-                            syncHudAndBanner();
-                            updateProfileLeftCharacterPreview();
-                            renderProfileCategoryContent();
+                            persistState(); rebuild3DActors(); syncHudAndBanner();
+                            updateProfileLeftCharacterPreview(); renderProfileCategoryContent();
                         });
                         gridEl.appendChild(card);
                     });
@@ -2879,10 +2657,8 @@
                         card.addEventListener('click', () => {
                             if (!unlocked) return;
                             career.bootId = b.id;
-                            persistState();
-                            rebuild3DActors();
-                            updateProfileLeftCharacterPreview();
-                            renderProfileCategoryContent();
+                            persistState(); rebuild3DActors();
+                            updateProfileLeftCharacterPreview(); renderProfileCategoryContent();
                         });
                         gridEl.appendChild(card);
                     });
@@ -2914,10 +2690,8 @@
                         card.addEventListener('click', () => {
                             if (!unlocked) return;
                             career.hairStyle = h.id;
-                            persistState();
-                            rebuild3DActors();
-                            updateProfileLeftCharacterPreview();
-                            renderProfileCategoryContent();
+                            persistState(); rebuild3DActors();
+                            updateProfileLeftCharacterPreview(); renderProfileCategoryContent();
                         });
                         gridEl.appendChild(card);
                     });
@@ -2939,10 +2713,8 @@
 
                         card.addEventListener('click', () => {
                             career.hairColor = hc.hex;
-                            persistState();
-                            rebuild3DActors();
-                            updateProfileLeftCharacterPreview();
-                            renderProfileCategoryContent();
+                            persistState(); rebuild3DActors();
+                            updateProfileLeftCharacterPreview(); renderProfileCategoryContent();
                         });
                         gridEl.appendChild(card);
                     });
@@ -2974,10 +2746,8 @@
                         card.addEventListener('click', () => {
                             if (!unlocked) return;
                             career.equippedAccessories[acc.id] = !career.equippedAccessories[acc.id];
-                            persistState();
-                            rebuild3DActors();
-                            updateProfileLeftCharacterPreview();
-                            renderProfileCategoryContent();
+                            persistState(); rebuild3DActors();
+                            updateProfileLeftCharacterPreview(); renderProfileCategoryContent();
                         });
                         gridEl.appendChild(card);
                     });
@@ -2987,7 +2757,6 @@
             function openProfileCustomizationModal() {
                 updateProfileLeftCharacterPreview();
                 renderProfileCategoryContent();
-
                 openModal({
                     tag: 'PROFIL VA KO‘RINISH MENYUSI',
                     title: 'Qahramon ko‘rinishi, kiyim, butsi va soch sozlamalari',
@@ -2999,7 +2768,7 @@
             }
 
             // =========================================================================
-            // 9. MAVSUM YAKUNI (5 TA KLUB), PASTDA TEPAGA XARITA, OLTIN TO'P VA NASTROYKA
+            // 9. MAVSUM YAKUNI (5 TA KLUB), XARITA, OLTIN TO'P VA NASTROYKA
             // =========================================================================
             function openSeasonEndMenu(seasonNum, lastDropText) {
                 const isThreeSeasonMark = seasonNum % 3 === 0 && career.lastCeremonySeason < seasonNum;
@@ -3025,8 +2794,7 @@
                 const fiveChoices = pool.slice(0, 5);
                 let chosenClubId = fiveChoices[0].id;
 
-                const summaryEl = document.getElementById('season-end-summary');
-                summaryEl.innerHTML = `
+                document.getElementById('season-end-summary').innerHTML = `
                     <strong class="text-emerald-300">${seasonNum}-MAVSUM (13 BOSQICH) YAKUNLANDI!</strong><br>
                     Jami gol: <strong>${career.totalGoals}</strong> • Oltin To'p: <strong>${career.ballonDorCount}</strong> • Oxirgi bo'lak: <strong>${lastDropText}</strong>${ceremonyNote}
                 `;
@@ -3072,7 +2840,6 @@
                 });
             }
 
-            // Mavsum muhiti rasmi + ustida yashil chim maydon
             function drawSeasonEnvironmentPreview(seasonNum) {
                 const envCanvas = document.getElementById('season-env-canvas');
                 const eCtx = envCanvas.getContext('2d');
@@ -3101,7 +2868,6 @@
                 eCtx.closePath();
                 eCtx.fill();
 
-                // Yashil chim maydon qismi
                 eCtx.fillStyle = '#16a34a';
                 eCtx.fillRect(14, h * 0.48, w - 28, h * 0.44);
                 eCtx.strokeStyle = 'rgba(255,255,255,0.85)';
@@ -3115,10 +2881,8 @@
                 const activeSeason = getSeasonFromStage(career.currentStage);
                 const bounds = getSeasonStageBounds(activeSeason);
 
-                document.getElementById('map-season-label').textContent =
-                    `${activeSeason}-MAVSUM (${bounds.start}–${bounds.end} BOSQICH • PAST-TEPA)`;
-                document.getElementById('map-total-progress').textContent =
-                    `Ochilgan: ${career.unlockedMaxStage} / ${TOTAL_STAGES}`;
+                document.getElementById('map-season-label').textContent = `${activeSeason}-MAVSUM (${bounds.start}–${bounds.end} BOSQICH • PAST-TEPA)`;
+                document.getElementById('map-total-progress').textContent = `Ochilgan: ${career.unlockedMaxStage} / ${TOTAL_STAGES}`;
                 drawSeasonEnvironmentPreview(activeSeason);
 
                 const listEl = document.getElementById('bottom-up-stage-list');
@@ -3141,7 +2905,7 @@
                     row.innerHTML = `
                         <div>
                             <div class="text-xs font-black text-white">${s}-Bosqich • ${star.name} <span class="text-[10px] font-bold text-emerald-300 ml-1">${statusBadge}</span></div>
-                            <div class="text-[10px] text-slate-300">Bo'lak: ${s === 1 ? 'Jingalak soch 1/10' : (s === 100 ? 'Butsi 1/108' : '3D ko‘rinish/anjom bo‘lagi')}</div>
+                            <div class="text-[10px] text-slate-300">11v11 o'yin • Bo'lak: ${s === 1 ? 'Jingalak soch 1/10' : (s === 100 ? 'Butsi 1/108' : '3D ko‘rinish/anjom bo‘lagi')}</div>
                         </div>
                         ${playBtnHtml}
                     `;
@@ -3209,8 +2973,8 @@
             function openHowToPlayModal() {
                 openModal({
                     tag: 'QO‘LLANMA • QANDAY O‘YNALADI',
-                    title: 'beco soccer 3D boshqaruv va qoidalari',
-                    desc: 'Aylanmasdan faqat chizma bo‘ylab trayektoriya, sichqoncha bilan maydon/kamera boshqaruvi, "Q" / "Pas" va aut qoidasi.',
+                    title: 'Beco Soccer 3D (11v11) boshqaruv va qoidalari',
+                    desc: '11v11 tarkib (22 futbolchi), aylanmasdan faqat chizma bo‘ylab trayektoriya, sichqoncha bilan maydon boshqaruvi, "Q" / "Pas" va aut qoidasi.',
                     section: 'sec-how-to-play',
                     primaryLabel: 'Tushundim',
                     onPrimary: closeModal
@@ -3280,15 +3044,10 @@
                     const bObj = BOOT_CATALOG.find((b) => b.id === ch.defaultBoot) || BOOT_CATALOG[0];
 
                     renderFullBody2D(bodyCanvas, {
-                        skin: ch.skin,
-                        build: ch.build,
-                        primary: '#1d4ed8',
-                        secondary: '#facc15',
-                        textCol: '#ffffff',
-                        number: 10,
-                        bootColor: bObj.color,
-                        hairStyle: ch.defaultHair,
-                        hairColor: ch.defaultHairColor,
+                        skin: ch.skin, build: ch.build,
+                        primary: '#1d4ed8', secondary: '#facc15', textCol: '#ffffff',
+                        number: 10, bootColor: bObj.color,
+                        hairStyle: ch.defaultHair, hairColor: ch.defaultHairColor,
                         hasSocks: true
                     });
 
@@ -3307,7 +3066,7 @@
                     title: '4 ta futbolchi-odamdan bittasini tanlang (oxirigacha qoladi)',
                     desc: 'Har bir futbolchi-odamning to‘liq tanasi ko‘rinishi. Tanlangan futbolchi karyera oxirigacha qoladi.',
                     section: 'sec-char-select',
-                    primaryLabel: '3D Karyerani boshlash',
+                    primaryLabel: '11v11 3D Karyerani boshlash',
                     onPrimary: () => {
                         const chosen = FOUR_CHARACTERS.find((c) => c.id === selectedId) || FOUR_CHARACTERS[0];
                         career.characterId = chosen.id;
@@ -3323,7 +3082,7 @@
             }
 
             // =========================================================================
-            // 10. SICHQONCHA BILAN MAYDON/KAMERA BOSHQARUVI, CHIZISH, 'Q' TUGMASI VA 3D TSIKL
+            // 10. SICHQONCHA BILAN MAYDON/KAMERA BOSHQARUVI, CHIZISH VA 60 FPS TSIKL
             // =========================================================================
             const camViewButtons = {
                 horiz: document.getElementById('btn-cam-horiz'),
@@ -3334,32 +3093,18 @@
 
             function highlightCamPreset(mode) {
                 fieldCamCtrl.preset = mode;
-                Object.keys(camViewButtons).forEach((k) => {
-                    camViewButtons[k].classList.toggle('active-view', k === mode);
-                });
+                Object.keys(camViewButtons).forEach((k) => camViewButtons[k].classList.toggle('active-view', k === mode));
             }
 
             function applyCameraPreset(mode, toastLabel) {
                 if (mode === 'horiz') {
-                    fieldCamCtrl.yaw = 0;
-                    fieldCamCtrl.pitch = 0.44;
-                    fieldCamCtrl.distance = 46.0;
-                    career.cameraHigh = false;
+                    fieldCamCtrl.yaw = 0; fieldCamCtrl.pitch = 0.46; fieldCamCtrl.distance = 48.0; career.cameraHigh = false;
                 } else if (mode === 'vert') {
-                    fieldCamCtrl.yaw = Math.PI * 0.46;
-                    fieldCamCtrl.pitch = 0.56;
-                    fieldCamCtrl.distance = 52.0;
-                    career.cameraHigh = false;
+                    fieldCamCtrl.yaw = Math.PI * 0.46; fieldCamCtrl.pitch = 0.56; fieldCamCtrl.distance = 52.0; career.cameraHigh = false;
                 } else if (mode === 'top') {
-                    fieldCamCtrl.yaw = 0;
-                    fieldCamCtrl.pitch = 1.26;
-                    fieldCamCtrl.distance = 58.0;
-                    career.cameraHigh = true;
+                    fieldCamCtrl.yaw = 0; fieldCamCtrl.pitch = 1.26; fieldCamCtrl.distance = 60.0; career.cameraHigh = true;
                 } else if (mode === 'low') {
-                    fieldCamCtrl.yaw = 0.14;
-                    fieldCamCtrl.pitch = 0.14;
-                    fieldCamCtrl.distance = 32.0;
-                    career.cameraHigh = false;
+                    fieldCamCtrl.yaw = 0.14; fieldCamCtrl.pitch = 0.14; fieldCamCtrl.distance = 32.0; career.cameraHigh = false;
                 }
                 highlightCamPreset(mode);
                 persistState();
@@ -3378,7 +3123,7 @@
                 camera.updateProjectionMatrix();
                 renderer.setSize(w, h);
 
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
                 drawOverlay.width = Math.floor(w * dpr);
                 drawOverlay.height = Math.floor(h * dpr);
                 dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -3402,14 +3147,17 @@
                 dCtx.restore();
             }
 
-            const mouseFieldDrag = {
-                active: false,
-                mode: 'none', // 'shoot' | 'field'
-                pointerId: null,
-                lastX: 0,
-                lastY: 0,
-                movedDist: 0
-            };
+            // To'pning ekrandagi koordinatasini tekshirish:
+            // To'p yaqinidan bosilsa -> chizma chiziladi; uzoqroq joydan bosilsa -> maydon/kamera burchagi suriladi
+            const _projVec = new THREE.Vector3();
+            function isPointerNearBall(clientX, clientY) {
+                _projVec.set(ballState.x, ballState.y, ballState.z).project(camera);
+                const sx = (_projVec.x * 0.5 + 0.5) * window.innerWidth;
+                const sy = (-_projVec.y * 0.5 + 0.5) * window.innerHeight;
+                return Math.hypot(clientX - sx, clientY - sy) <= 135;
+            }
+
+            const mouseFieldDrag = { active: false, mode: 'none', pointerId: null, lastX: 0, lastY: 0 };
 
             drawOverlay.addEventListener('contextmenu', (e) => e.preventDefault());
 
@@ -3421,14 +3169,13 @@
                 }
                 SoundFX.ensure();
 
-                const forceFieldMode = e.button === 2 || e.shiftKey || match.ballInPlay;
+                const wantCameraDrag = e.button === 2 || e.shiftKey || match.ballInPlay || !isPointerNearBall(e.clientX, e.clientY);
                 mouseFieldDrag.active = true;
                 mouseFieldDrag.pointerId = e.pointerId;
                 mouseFieldDrag.lastX = e.clientX;
                 mouseFieldDrag.lastY = e.clientY;
-                mouseFieldDrag.movedDist = 0;
 
-                if (forceFieldMode) {
+                if (wantCameraDrag) {
                     mouseFieldDrag.mode = 'field';
                 } else {
                     mouseFieldDrag.mode = 'shoot';
@@ -3447,7 +3194,6 @@
                 const dy = e.clientY - mouseFieldDrag.lastY;
                 mouseFieldDrag.lastX = e.clientX;
                 mouseFieldDrag.lastY = e.clientY;
-                mouseFieldDrag.movedDist += Math.hypot(dx, dy);
 
                 if (mouseFieldDrag.mode === 'field') {
                     fieldCamCtrl.yaw = Math.max(-Math.PI * 0.65, Math.min(Math.PI * 0.65, fieldCamCtrl.yaw - dx * 0.0075));
@@ -3456,7 +3202,10 @@
                     highlightCamPreset('custom');
                     drawnSummaryLabel.textContent = `Maydon burchagi: ${fieldCamCtrl.pitch > 0.95 ? 'Tepadan' : (fieldCamCtrl.pitch < 0.24 ? 'Pastdan' : (Math.abs(fieldCamCtrl.yaw) > 0.6 ? 'Vertikal' : 'Gorizontal'))}`;
                 } else if (drawPath.drawing) {
-                    drawPath.points.push({ x: e.clientX, y: e.clientY });
+                    const lastPt = drawPath.points[drawPath.points.length - 1];
+                    if (!lastPt || Math.hypot(e.clientX - lastPt.x, e.clientY - lastPt.y) >= 4) {
+                        drawPath.points.push({ x: e.clientX, y: e.clientY });
+                    }
                 }
             });
 
@@ -3472,7 +3221,7 @@
                     drawPath.drawing = false;
                     drawPath.pointerId = null;
                     launchFromDrawnPath();
-                    setTimeout(() => { drawPath.points = []; }, 260);
+                    setTimeout(() => { drawPath.points = []; }, 240);
                 } else {
                     mouseFieldDrag.mode = 'none';
                     persistState();
@@ -3492,7 +3241,7 @@
                 SoundFX.ensure();
                 match.started = true;
                 syncHudAndBanner();
-                showToast(`${match.stageConfig.stage}-BOSQICH BOSHLANDI!`, '#16a34a');
+                showToast(`${match.stageConfig.stage}-BOSQICH (11v11) BOSHLANDI!`, '#16a34a');
             });
 
             btnPass.addEventListener('click', triggerPassButton);
@@ -3519,12 +3268,11 @@
                 requestAnimationFrame(animateLoop);
             }
 
-            // Darhol rasmlarni oldindan tayyorlash va maydonni sozlash
             preRenderAllArtworks();
             resizeViewport();
             initStageEntities(career.currentStage);
 
-            // 2 soniyalik kirish ekrani ("beco soccer")
+            // 2 soniyalik kirish ekrani ("Beco soccer")
             const splashEl = document.getElementById('splashScreen');
             let splashClosed = false;
 
@@ -3542,9 +3290,7 @@
                 }
             }
 
-            if (splashEl) {
-                splashEl.addEventListener('click', closeSplashScreen);
-            }
+            if (splashEl) splashEl.addEventListener('click', closeSplashScreen);
             setTimeout(closeSplashScreen, 2000);
 
             window.onload = function () {
